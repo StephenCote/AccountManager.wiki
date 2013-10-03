@@ -2,7 +2,7 @@
 
 Edit ./src/main/java/resources/resource.properties to specify the database credentials.  At the moment, the library only includes a PostGre 9.x schema.
 
-## Examples
+## Running the Console
 
 Run _mvn package_ from ./src/AccountManagerConsole to create the AccountManagerConsole.jar file and stage the dependent libraries in the target directory.  A manifest is generated for the jar so it is not necessary to manually specify everything in the class path.
 
