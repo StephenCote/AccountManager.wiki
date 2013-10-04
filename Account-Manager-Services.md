@@ -6,7 +6,7 @@
 
 standalone.xml
 
-<datasource jta="true" jndi-name="java:jboss/datasources/postgresDS" pool-name="postgresDS" enabled="true" use-java-context="true" use-ccm="true">
+    <datasource jta="true" jndi-name="java:jboss/datasources/postgresDS" pool-name="postgresDS" enabled="true" use-java-context="true" use-ccm="true">
                     <connection-url>jdbc:postgresql://127.0.0.1:5432/devdb</connection-url>
                     <driver-class>org.postgresql.Driver</driver-class>
                     <driver>postgresql</driver>
