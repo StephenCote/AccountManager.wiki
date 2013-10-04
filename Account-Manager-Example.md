@@ -6,6 +6,8 @@ The Account Manager Example project is a client-side only Web application that u
 
 The AccountManagerWeb project must be deployed, and the Account Manager database must be configured.  Use the Account Manager Console project to configure the database, initial administration passwords, and any initial users.
 
+The HemiFramework project must be deployed.
+
 ## Build Instructions
 
 This example has no project dependencies, and can be packaged and deployed to a JBoss application server with the following command.
