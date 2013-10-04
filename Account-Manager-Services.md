@@ -1,6 +1,24 @@
 ## Overview
 
+The Account Manager services project (./src/AccountManagerWeb) defines a set of REST JSON-RPC end-points.  The following service end points are provided:
+
+* Schema: This service provides the entity schema for use by the Hemi.json.rpc service.
+* Crypto: This is a cryptography service for serving up by-session cryptographic keyrings.
+* Data: Full data CRUD and pagination capabilities.
+* Group: Full group CRUD and pagination capabilities, including user and role authorization configuration.
+* Organization: Limited to read operations.
+* Role: Full role CRUD and pagination capabilities, including user authorization configuration.
+* Session: Limited to reading the custom Account Manager session object for the context user.
+* User: Full user CRUD, registration, and authentication capabilities.
+
 ## Configuration
+
+### Pre-requisite Configuration
+
+Before using or configuring this Web application, the following activities must completed:
+
+1. Create a new database (currently Postgre).
+2. Apply and configure the Account Manager schema. Refer to the Account Manager Console documentation for configuring the schema.
 
 ### Example Configuration for JBoss 7.x
 
