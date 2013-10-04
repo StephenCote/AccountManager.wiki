@@ -1,1 +1,1 @@
-Welcome to the AccountManager wiki!
+* [Account Manager Console](https://github.com/StephenCote/AccountManager/wiki/Account-Manager-Console)
