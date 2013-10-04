@@ -4,7 +4,7 @@
 
 ### Example Configuration for JBoss 7.x
 
-The Account Manager services application supports switching between single connections and using pooled connections.  The following example configuration shows how to setup the pooled connection.
+Account Manager uses Bouncy Castle as the crypto provider, and as such both Bouncy Castle and the JDBC driver used for any pooled connections must be setup as modules. The Account Manager services application supports switching between single connections and using pooled connections, so the JDBC driver config may be skipped if the web.xml file is set for SINGLE connections.  Otherwise, the following example configuration shows how to setup the pooled connection.
 
 AccountManagerWeb/src/main/webapp/WEB-INF/web.xml
 
