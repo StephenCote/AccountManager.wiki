@@ -6,6 +6,13 @@ The Account Manager Example project is a client-side only Web application that u
 
 The AccountManagerWeb project must be deployed, and the Account Manager database must be configured.  Use the Account Manager Console project to configure the database, initial administration passwords, and any initial users.
 
+### AccountManagerWeb Configuration
+
+The AccountManagerWeb project contains datasource configuration information, which is how the database connections are established and/or accessed via the application container.  In addition, the following configuration parameters are used to restrict login and registration.
+
+1. registration.enabled - By default this is set to false.  When set to false, calls to the registration services will be rejected. Registration via the AccountManagerExample will show completion link to the end user without validating the email address.  While convenient for testing, this defeats the purpose of collecting the email address to prevent spamming new accounts.  To enable email validation, the code needs to be tweaked in the Registration form and in the RegistrationService to complete the email transmission.
+2. ssl.login.required - By default this is set to true.  When set to true, login attempts that are not from a secure connection will be rejected.
+
 The HemiFramework project must be deployed.
 
 ## Build Instructions
