@@ -171,7 +171,3 @@ The response indicates PERMIT, DENY, or ERROR, and the patternChain is a chronol
 The Rocket System extends Account Manager with an object-oriented PDLC infrastructure including pre-configuration for multi-user and multi-environment organizations.  Identity and Access Management (IAM) entity and attribute data can be imported into the _Rocket_ system without having to hand-write the authorization checks or manage data separation.
  
 _Rocket_ makes the Account Manager Azaas capabilities better suited for large enterprises with multiple environments and a need for different data dimensions, and/or to support multiple enterprises side-by-side in the same deployment.
-
-### Using Azaas with IBM Security Identity Manager (ISIM)
-
-An ETL interface is available to bulk load ISIM data into a _Rocket_ extended deployment.
