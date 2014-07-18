@@ -1,6 +1,20 @@
-## About
+## What Is Account Manager?
 
-Account Manager is a multi-organization and multi-user data management library. It defines its own user directory, security model, and data organization. A broad methodology is used to define groups, tags, permissions, and roles. AccountManager is in its fifth version. It was written to address a need for a lightweight service that could store variant data (a la a CRM) with different levels of permissions and encryption applied, and to support complex permission relationships.
+Account Manager is a multi-organization and multi-user data management library. It defines its own user directory, security model, authorization service, and data organization. A broad methodology is used to define groups, tags, permissions, and roles. AccountManager is in its fifth version. It was written to address a need for a lightweight service that could store variant data (a la a CRM) with different levels of permissions and encryption applied, and to support complex permission relationships.
+
+## Why Not Use An LDAP?
+
+Account Manager is built to support a number of operations and structures that are better expressed in a relational database than in a directory.
+
+## Why Not Use a NoSQL DB?
+
+The Account Manager schema and factory layers has been evolving over twelve years, before NoSQL was available.  It will certainly be considered in the future.
+
+## Why Not Use X Framework For The UI?
+
+Custom UIs can be written using any preferred framework.
+
+The example UIs are abstracted using a concept I call Unified Web Model (UWM). The current backing framework is Hemi. The Hemi JavaScript Framework does what I want from a UI framework (service and object management), the way I want it done, and has been doing it a long time before other frameworks were around.  That said, other frameworks are better at the UI widgets and can interoperate just fine with Hemi's Template features.
 
 ### Versions
 #### Current Version
