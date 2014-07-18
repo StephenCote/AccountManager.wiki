@@ -27,3 +27,71 @@ The following is an example of the business logic used to evaluate whether an au
 5. Is the user Effectively Authorized with the ViewGroup permission for the specified group in their organization?  The ViewGroup permission may have been directly for the user on the specified group, or the user may be in a role directly or indirectly affected by the ViewGroup permission for the specified group.
 
 In most cases, the AuthorizationService should be used instead of directly using the EffectiveAuthorizationService.  However, if it's deemed necessary to rebuild the authorization caches, this can be done with the EffectiveAuthorizationService.
+
+## Using Authorization as a Service (Azaas)
+
+Authorization as a Service is relatively straightforward to configure.  And, because Account Manager includes bulk import capabilities, it is possible to push in large volumes of identity management identities, services, entitlements, and accounts for evaluation.  The capabilities included with Account Manager are only the foundation.  Refer to the _Rocket_ system for enhanced capabilities.
+
+### Example API
+
+An example API is included in the AccountManagerExample web application.  To use the examples, configure the example web application, authenticate, and then open up either the Active Source viewer or your preferred browser JavaScript console.  Instructions are included on the Account Manager Example wiki page.
+
+### Creating Policies
+
+A policy is described by a persistent **policy** object, a dynamic **policy definition** suitable for public consumption, and **policy request** and **policy response** objects used to send and receive decision information.
+
+A **policy definition** describes *policy* meta data and required configuration for making authorization decisions.  If a policy changes, a client can dynamically adjust to add/remove requested information. A policy definition is an **non-persisted** representation of a policy type and it's normalized facts and rules, including: If a policy is enabled, when it was created, when it was modified, when it expires, and how long a policy decision (in milliseconds) the decision may be cached.
+
+A **policy request** is a container for submitting a set of facts to a named policy, optionally including a subject and credential. A policy request can be used to authenticate a session, or retrieve a long term token for subsequent policy evaluations.
+
+A **policy response** returns the result of a **policy request**, including a expiration date representing how long the decision may be cached.
+
+A *policy* defines one or more rules.  Policy rule evaluation can be simple agreement, where all rules succeed or fail based on their PERMIT or DENY configuration, or as a cumulative score calculation. A policy by itself only defines meta data.  The policy request plus the meta data, particularly the rules, and the related facts, are what yields an actionably response.
+
+#### Policy Example
+
+The following javascript demonstrates how a policy is created and modified, how a policy definition is requested, how a policy request is generated, and how a policy is evaluated.
+
+`/// Example policy to test for an invalid IP address`
+`/// The azn API is provided by the AccountManagerExample application`
+`///`
+ 
+`/// Create or retrieve a policy.  The default group is ~/Policies.`
+`/// Note: azn.policy returns a wrapper, not return the base policy object,`
+`///`
+`var oPolicy = azn.policy("IPFactTest");`
+
+`/// Obtain the policy definition.`
+`/// This is the meta data made available for authorization clients`
+`///`
+`var oPolicyDefinition = accountManagerRule.define(azn.policy("IPFactTest").getPolicy());`
+
+`/// Create a policy request from the definition`
+`///`
+`var oPolicyRequest = azn.createPolicyRequest(oPolicyDefinition);`
+
+`/// Evaluate the policy`
+`/// Note: The API wrapper is not yet added here`
+`///`
+`var oPolicyResponse = uwmServices.getService("Policy").evaluate(oPolicyRequest);`
+
+### Creating Rules
+
+A rule defines one or more sub-rules, one or more patterns, the relation condition (ANY, ALL, NONE), and the evaluation type (PERMIT, DENY)
+
+#### Rule Example
+The following example shows how a rule is created for the policy, and then modified to change the type of the rule to DENY.
+
+azn.policy("IPFactTest").rule("IPRestrict").modify({ruleType:"DENY"});
+
+### Creating Patterns
+
+### Rocket System ###
+
+The Rocket System extends Account Manager with an object-oriented PDLC infrastructure including pre-configuration for multi-user and multi-environment organizations.  Identity and Access Management (IAM) entity and attribute data can be imported into the _Rocket_ system without having to hand-write the authorization checks or manage data separation.
+ 
+_Rocket_ makes the Account Manager Azaas capabilities better suited for large enterprises with multiple environments and a need for different data dimensions, and/or to support multiple enterprises side-by-side in the same deployment.
+
+### Using Azaas with IBM Security Identity Manager (ISIM)
+
+An ETL interface is available to bulk load ISIM data into a _Rocket_ extended deployment.
