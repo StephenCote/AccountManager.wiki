@@ -15,9 +15,11 @@ Account Manager 3 was written in both Java and .NET, and though a big hairy mess
 #### The Really Old Version
 Account Manager 1 was written in Java and relied on a lot of serialized objects and XML.  It made the next big hairy mess look relatively clean.
 
-## Base Schema
+## Schema
 
 There is a fair amount of repetition to the schema fields, stemming from the common root of _NameIdType_ values: id (long), name (string), ownerid (long), parentid (long).  The following schema highlight some key entities.
+
+### Base Schema
 
 * Organizations are top level descriptors in which everything is created.
 * Groups define hierarchical collections for use with various entity types.  For example, directory groups are used to create a data hierarchy similar to a filesystem.  Most Account Manager entities are being migrated to use the group hierarchy for lineage.  Some entities support both groups and parents, while a few of the original entities such as Roles continue to use just the parent.
@@ -29,16 +31,19 @@ There is a fair amount of repetition to the schema fields, stemming from the com
 * Permissions define entities for use with Accounts, Data, Groups, and Roles. Permission relationships are created as Effects between two or more entities.
 * Tags define collections for use with Accounts, Users, and Data.
 
-## Attribute Schema
+### Attribute Schema
 * Attributes may be stored for any _NameIdType_ factory type.
 
-## Participation Schema
+### Participation Schema
 * Normalized relationships are stored in participation tables.
 
-## Authorization Schema
+### Authorization Schema
 * Policies aggregate rules.  Policies are unique by name and group.
 * Rules aggregate rules and patterns.  Rules are unique by name and group.
 * Patterns relate two facts with a comparator.  Patterns are unique by name and group.
 * Facts define or describe discovery of some type of data. Facts are unique by name and group.
 * Operations are predefined processes that operate on facts.  Operations are unique by name and group.  Operations may require custom development.
 * _Functions_ and _FunctionFacts_ are predefined procedures and service requests.  Functions are unique by name and group.  Function Facts describe a logical order of facts to function arguments.  *This feature is still in progress.*
+
+### Views
+* A number of views are defined to return data, group, role, and user information augmented or filtered for effective authorization data.
