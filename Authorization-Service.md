@@ -52,28 +52,28 @@ A *policy* defines one or more rules.  Policy rule evaluation can be simple agre
 
 The following javascript demonstrates how a policy is created and modified, how a policy definition is requested, how a policy request is generated, and how a policy is evaluated.
 
-`/// Example policy to test for an invalid IP address`
-`/// The azn API is provided by the AccountManagerExample application`
-`///`
+/// Example policy to test for an invalid IP address
+/// The azn API is provided by the AccountManagerExample application
+///
  
-`/// Create or retrieve a policy.  The default group is ~/Policies.`
-`/// Note: azn.policy returns a wrapper, not return the base policy object,`
-`///`
-`var oPolicy = azn.policy("IPFactTest");`
+/// Create or retrieve a policy.  The default group is ~/Policies.
+/// Note: azn.policy returns a wrapper, not return the base policy object
+///
+var oPolicy = azn.policy("IPFactTest");
 
-`/// Obtain the policy definition.`
-`/// This is the meta data made available for authorization clients`
-`///`
-`var oPolicyDefinition = accountManagerRule.define(azn.policy("IPFactTest").getPolicy());`
+/// Obtain the policy definition.
+/// This is the meta data made available for authorization clients
+///
+var oPolicyDefinition = accountManagerRule.define(azn.policy("IPFactTest").getPolicy());
 
-`/// Create a policy request from the definition`
-`///`
-`var oPolicyRequest = azn.createPolicyRequest(oPolicyDefinition);`
+/// Create a policy request from the definition
+///
+var oPolicyRequest = azn.createPolicyRequest(oPolicyDefinition);
 
-`/// Evaluate the policy`
-`/// Note: The API wrapper is not yet added here`
-`///`
-`var oPolicyResponse = uwmServices.getService("Policy").evaluate(oPolicyRequest);`
+> /// Evaluate the policy
+> /// Note: The API wrapper is not yet added here
+> ///
+> var oPolicyResponse = uwmServices.getService("Policy").evaluate(oPolicyRequest);
 
 ### Creating Rules
 
