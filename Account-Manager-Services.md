@@ -10,6 +10,14 @@ The Account Manager services project (./src/AccountManagerWeb) defines a set of 
 * Role: Full role CRUD and pagination capabilities, including user authorization configuration.
 * Session: Limited to reading the custom Account Manager session object for the context user.
 * User: Full user CRUD, registration, and authentication capabilities.
+* Account: Full account CRUD and pagination capabilities.
+* Person: Full person CRUD and pagination capabilities
+* Contact: Full contact CRUD and pagination capabilities
+* Address: Full address CRUD and pagination capabilities
+* Policy: Full policy CRUD and pagination capabilities, including policy definition discovery and policy evaluation end point.
+* Rule: Full rule CRUD and pagination capabilities.
+* Pattern: Full pattern CRUD and pagination capabilities.
+* Fact: Full fact CRUD and pagination capabilities.
 
 ## Configuration
 
