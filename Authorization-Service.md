@@ -225,3 +225,7 @@ One part of the previous example that may seem uncertain is the value of the sou
 The Rocket System extends Account Manager with an object-oriented PDLC infrastructure including pre-configuration for multi-user and multi-environment organizations.  Identity and Access Management (IAM) entity and attribute data can be imported into the _Rocket_ system without having to hand-write the authorization checks or manage data separation.
  
 _Rocket_ makes the Account Manager Azaas capabilities better suited for large enterprises with multiple environments and a need for different data dimensions, and/or to support multiple enterprises side-by-side in the same deployment.
+
+## IBM Security Identity Manager Integration
+
+The IBM ISIM ETL code was written for a work related engagement, and as such is proprietary.  For more information, contact Prolifics.
