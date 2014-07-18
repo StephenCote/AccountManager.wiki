@@ -218,6 +218,8 @@ Now, the policy is ready to be used.  As before, access the definition for conve
 
 The policy request for Bob Loblaw fails because bob's account's MustHaveAttribute value is 12. The fact is defined at 17, and the pattern is to compare for greater than or equal to the fact.  If you change the sourceUrn to "Hope Loplaw", the policy request will succeed because hope's MustHaveAttribute value is 20.
 
+One part of the previous example that may seem uncertain is the value of the sourceUrl.  How could a service client ever know where the accounts are located in Account Manager, and should they even care?  That is where the _Rocket System_ comes into play.
+
 ### Rocket System ###
 
 The Rocket System extends Account Manager with an object-oriented PDLC infrastructure including pre-configuration for multi-user and multi-environment organizations.  Identity and Access Management (IAM) entity and attribute data can be imported into the _Rocket_ system without having to hand-write the authorization checks or manage data separation.
