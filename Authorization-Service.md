@@ -115,11 +115,56 @@ A policy request identifies the _urn_ of a policy (unique to an organization Acc
 
 The following example shows how to request a policy definition.
 
+    /// Obtain the policy definition.
+    /// This is the meta data made available for authorization clients
+    ///
+    var oPolicyDefinition = accountManagerRule.define(azn.policy("IPFactTest").getPolicy());
+
+Introspecting the definition will reveal the meta information.
+
+    parameters = (object) [object Object]
+    urn = (string) urn:am5.steve.policies.ipfacttest
+    expires = (number) 1405708906422
+    decisionAge = (number) 10
+    enabled = (boolean) true
+    modified = (number) 1405708906500
+    created = (number) 1405708906500
+
+The _parameters_ array contains all referenced facts with a PARAMETER type.
+
 #### Policy Request Example
 
-The following example shows how a policy definition is requested, and a policy request created from the definition.
+The following example shows how a policy request can be created from the definition.
 
-    
+    /// Create a policy request from the definition
+    ///
+    var oPolicyRequest = azn.createPolicyRequest(oPolicyDefinition);
+
+    /// Supply the needed parameter information
+    ///
+    oPolicyRequest.facts[0].factData = "10.0.2.1";
+
+### Evaluating Policies
+
+Policy evaluation is as simple as submitting the policy request to the policy service. **Note:** PolicyRequest authentication is still pending. Therefore, a valid Account Manager session must exist before submitting the policy request.
+
+#### Policy Evaluation Example
+
+The following example shows how a policy request is submitted for evaluation.  **Note:** client API wrapper still pending, so the slightly longer hand version is needed.
+
+    var oPolicyResponse = uwmServices.getService("Policy").evaluate(pr);
+
+Introspecting the response will reveal the meta information.
+
+    patternChain = (object) urn:am5.steve.patterns.badpattern
+    response = (string) PERMIT
+    urn = (string) urn:am5.steve.policies.ipfacttest
+    expires = (number) 1405717686558
+    score = (number) 0
+
+The response indicates PERMIT, DENY, or ERROR, and the patternChain is a chronological array of evaluated patterns.  The expiration indicates how long the decision should be cached, based on the policy decisionAge configuration.
+
+**Note:** Score is still pending. If the policy type had been SCORE, then the response would be based on the score value and the configured policy threshold.
 
 ### Rocket System ###
 
