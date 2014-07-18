@@ -1,6 +1,6 @@
 ## Introduction
 
-Account Manager 5 includes two types Authorization Service: The internal _Effective Authorization Service_ and the external _Authorization as a Service_, exposed through the Policy Service layer.
+Account Manager 5 includes two types of Authorization Service: The internal _Effective Authorization Service_ and the external _Authorization as a Service_, exposed through the Policy Service layer.
 
 ### Effective Authorization Service Overview
 
