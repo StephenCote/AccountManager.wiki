@@ -50,7 +50,7 @@ A *policy* defines one or more rules.  Policy rule evaluation can be simple agre
 
 #### Policy Example
 
-The following javascript demonstrates how a policy is created and modified, how a policy definition is requested, how a policy request is generated, and how a policy is evaluated.
+The following javascript demonstrates how a policy is created and modified.
 
     /// Example policy to test for an invalid IP address
     /// The azn API is provided by the AccountManagerExample application
@@ -59,21 +59,7 @@ The following javascript demonstrates how a policy is created and modified, how 
     /// Create or retrieve a policy.  The default group is ~/Policies.
     /// Note: azn.policy returns a wrapper, not return the base policy object
     ///
-    var oPolicy = azn.policy("IPFactTest");
-    
-    /// Obtain the policy definition.
-    /// This is the meta data made available for authorization clients
-    ///
-    var oPolicyDefinition = accountManagerRule.define(azn.policy("IPFactTest").getPolicy());
-    
-    /// Create a policy request from the definition
-    ///
-    var oPolicyRequest = azn.createPolicyRequest(oPolicyDefinition);
-    
-    /// Evaluate the policy
-    /// Note: The API wrapper is not yet added here
-    ///
-    var oPolicyResponse = uwmServices.getService("Policy").evaluate(oPolicyRequest);
+    var oPolicy = azn.policy("IPFactTest").modify({decisionAge:360000});
 
 ### Creating Rules
 
@@ -97,9 +83,44 @@ The following example shows how a pattern is created for the rule, and then modi
 
 ### Creating Facts
 
-A fact is a direct or indirect statement of value.  A fact can be STATIC, and define some arbitrary string value
+A fact is a direct or indirect statement of value.  Currently, the following fact types are supported.
+
+* STATIC.  The fact describes a fixed string value.
+* FACTORY. The fact refers to an Account Manager object.
+* ATTRIBUTE. The fact refers to an Account Manager object attribute.
+* OPERATION. The fact refers to a predefined operation.
+* PARAMETER. The fact refers to a value that is expected to be provided.
+
+In addition, facts that refer directly or indirectly to Account Manager objects need to specify the factory type.
 
 #### Fact Example
+
+The following example shows how the two requisite facts are defined for a pattern.  One fact stipulates that a parameter is required, and the second fact stipulates the static matching value.
+
+    var oPattern = azn.pattern("BadPattern");
+    
+    /// Define the left-hand fact and specify it will be satisfied by a parameter
+    ///
+    oPattern.fact("IPParameter").modify({factType:"PARAMETER"});
+    
+    /// Define the right-hand matching fact
+    ///
+    oPattern.match("IPMatch").modify({factData:"127.0.0.%"});
+
+### Creating Policy Requests
+
+A policy request identifies the _urn_ of a policy (unique to an organization Account Manager), the policy organization path, and any values for the supplied fact stubs.  Policy requests can be crafted with information described by a policy definition.
+
+#### Policy Definition Example
+
+The following example shows how to request a policy definition.
+
+#### Policy Request Example
+
+The following example shows how a policy definition is requested, and a policy request created from the definition.
+
+    
+
 ### Rocket System ###
 
 The Rocket System extends Account Manager with an object-oriented PDLC infrastructure including pre-configuration for multi-user and multi-environment organizations.  Identity and Access Management (IAM) entity and attribute data can be imported into the _Rocket_ system without having to hand-write the authorization checks or manage data separation.
