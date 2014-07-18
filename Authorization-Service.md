@@ -80,12 +80,26 @@ The following javascript demonstrates how a policy is created and modified, how 
 A rule defines one or more sub-rules, one or more patterns, the relation condition (ANY, ALL, NONE), and the evaluation type (PERMIT, DENY)
 
 #### Rule Example
+
 The following example shows how a rule is created for the policy, and then modified to change the type of the rule to DENY.
 
     azn.policy("IPFactTest").rule("IPRestrict").modify({ruleType:"DENY"});
 
 ### Creating Patterns
 
+A pattern defines a pair of facts, a comparator, and a type that determines how the facts are compared.  A pattern can be an expression, which compares reconstituted fact values; an operation, which is custom code or an external decision point, that evaluates the facts; or a function, which is custom script.  
+
+#### Pattern Example
+
+The following example shows how a pattern is created for the rule, and then modified to change the comparator.
+
+    azn.policy("IPFactTest").rule("IPRestrict").pattern("BadPattern").modify({comparator:"LIKE"});
+
+### Creating Facts
+
+A fact is a direct or indirect statement of value.  A fact can be STATIC, and define some arbitrary string value
+
+#### Fact Example
 ### Rocket System ###
 
 The Rocket System extends Account Manager with an object-oriented PDLC infrastructure including pre-configuration for multi-user and multi-environment organizations.  Identity and Access Management (IAM) entity and attribute data can be imported into the _Rocket_ system without having to hand-write the authorization checks or manage data separation.
