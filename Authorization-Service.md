@@ -32,7 +32,7 @@ In most cases, the AuthorizationService should be used instead of directly using
 
 Authorization as a Service is relatively straightforward to configure.  And, because Account Manager includes bulk import capabilities, it is possible to push in large volumes of identity management identities, services, entitlements, and accounts for evaluation.  The capabilities included with Account Manager are only the foundation.  Refer to the _Rocket_ system for enhanced capabilities.
 
-### Example API
+### Example Client API
 
 An example API is included in the AccountManagerExample web application.  To use the examples, configure the example web application, authenticate, and then open up either the Active Source viewer or your preferred browser JavaScript console.  Instructions are included on the Account Manager Example wiki page.
 
@@ -165,6 +165,58 @@ Introspecting the response will reveal the meta information.
 The response indicates PERMIT, DENY, or ERROR, and the patternChain is a chronological array of evaluated patterns.  The expiration indicates how long the decision should be cached, based on the policy decisionAge configuration.
 
 **Note:** Score is still pending. If the policy type had been SCORE, then the response would be based on the score value and the configured policy threshold.
+
+### Authorizing By Attribute
+
+This section demonstrates how to configure policies for attribute-level comparisons.  Consider a complex IAM infrastructure in which fine-grain entitlements need to authorize access based on a number of criteria, including attribute information about a person, their account, or some other arbitrary value.  Account Manager is capable of storing compartmentalized views of this information, similar to how most rules systems work.  Several differences include Account Manager's delineating identity constructs (person vs. account vs. group, etc), and its ability to replicate entitlement evaluation against those constructs within a given compartment or organization.  From an end-user point of view, though, it's pretty straightforward.
+
+The following example script shows how a group and account object are created using the example script API.
+
+    /// Make an account group to put some accounts in
+    ///
+    var oGroup = accountManager.getCreatePath("~/Accounts");
+    accountManager.addAccount("Bob Loblaw","DEVELOPMENT","NORMAL",oGroup);
+    accountManager.addAccount("Hope Loblaw","DEVELOPMENT","NORMAL",oGroup);
+    
+    /// Give these accounts an attribute
+    ///
+    var oAccount1 = accountManager.getAccount("Bob Loblaw",oGroup);
+    accountManager.addAttribute(oAccount1,"MustHaveAttribute","12");
+    accountManager.updateAccount(oAccount1);
+    
+    var oAccount2 = accountManager.getAccount("Hope Loblaw",oGroup);
+    accountManager.addAttribute(oAccount2,"MustHaveAttribute","20");
+    accountManager.updateAccount(oAccount2);
+
+The next example shows how to create a policy that will check for accounts with the _MustHaveAttribute_ values.
+
+    /// Create the policy, rule, and pattern
+    ///
+    var oPattern = azn.policy("AttributeTest").rule("AttributeTest").pattern("AttributeEquality");
+    /// Modify the pattern comparator
+    /// 
+    oPattern.modify({comparator:"GREATER_THAN_OR_EQUALS"});
+    /// Add a parameter fact that needs to identify an account
+    ///
+    oPattern.fact("AccountParameter").modify({factType:"PARAMETER",factoryType:"ACCOUNT"});
+    /// Add a match fact that identifies the attribute name and the comparison value (17)
+    ///
+    oPattern.match("AccountAttribute").modify({factType:"ATTRIBUTE",factoryType:"ACCOUNT",sourceUrn:"MustHaveAttribute",factData:"17"});
+
+Now, the policy is ready to be used.  As before, access the definition for convenience of generating the request, specify the fact data to identify the account, and then evaluate the request.
+
+    /// Specify where the account is located
+    ///
+    var oGroup = accountManager.getCreatePath("~/Accounts");
+    var oPolicyDefinition = accountManagerRule.define(azn.policy("AttributeTest").getPolicy());
+    var oPolicyRequest = azn.createPolicyRequest(oPolicyDefinition);
+    oPolicyRequest.facts[0].sourceUrl = oGroup.path;
+    oPolicyRequest.facts[0].sourceUrn = "Bob Loblaw";
+    /// Evaluate the policy
+    ///
+    var oPolicyResponse = uwmServices.getService("Policy").evaluate(oPolicyRequest);
+
+The policy request for Bob Loblaw fails because bob's account's MustHaveAttribute value is 12. The fact is defined at 17, and the pattern is to compare for greater than or equal to the fact.  If you change the sourceUrn to "Hope Loplaw", the policy request will succeed because hope's MustHaveAttribute value is 20.
 
 ### Rocket System ###
 
