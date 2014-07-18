@@ -17,7 +17,7 @@ Account Manager 1 was written in Java and relied on a lot of serialized objects 
 
 ## Base Schema
 
-The following schema highlight key entities.
+There is a fair amount of repetition to the schema fields, stemming from the common root of _NameIdType_ values: id (long), name (string), ownerid (long), parentid (long).  The following schema highlight some key entities.
 
 * Organizations are top level descriptors in which everything is created.
 * Groups define hierarchical collections for use with various entity types.  For example, directory groups are used to create a data hierarchy similar to a filesystem.  Most Account Manager entities are being migrated to use the group hierarchy for lineage.  Some entities support both groups and parents, while a few of the original entities such as Roles continue to use just the parent.
@@ -28,6 +28,9 @@ The following schema highlight key entities.
 * Roles define hierarchical collections for use with Accounts, Users, and Groups, and may be affected with permissions applied towards Groups and Data
 * Permissions define entities for use with Accounts, Data, Groups, and Roles. Permission relationships are created as Effects between two or more entities.
 * Tags define collections for use with Accounts, Users, and Data.
+
+## Attribute Schema
+* Attributes may be stored for any _NameIdType_ factory type.
 
 ## Participation Schema
 * Normalized relationships are stored in participation tables.
