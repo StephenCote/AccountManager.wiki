@@ -4,13 +4,13 @@ Account Manager 5 includes several types of Authorization Service: The _Internal
 
 ### Internal Authorization Service Overview
 
-The Internal Authorization Service is used for making assertions against predefined roles and permissions.  Predefined roles include administrators and service users who require specific capabilities, such as creating certain types of objects in certain locations.
+The Internal Authorization Service is used for making internal evaluations, such as assertions against predefined roles and permissions.  Predefined roles include administrators and service users who require specific capabilities, such as creating certain types of objects in certain locations.
 
 This service includes utilities for switching permission assignments, and asserting CRUD operations (the affects) against Group, Data, and Role types (the participations) for Users, Accounts, Persons, and Roles (the participants).
 
 ### Effective Authorization Service Overview
 
-The Effective Authorization Service is used for *internal* authorization evaluations and for asserting entitlements against hierarchical or linked entities. Internal evaluations are those that apply to Account Manager data and operations.
+The Effective Authorization Service is used for asserting entitlements against hierarchical or linked entities.
 
 The Effective Authorization Service evaluates entity level and role-hierarchy permission assignments and caches those results into a series of fact tables.  A set of views are provided that return authorized views of data and groups by role, user, and account.  The caches are rebuilt for specific entities when role and group membership or permission assignments change.
 
@@ -20,19 +20,42 @@ Authorization as a Service (Azaas) is a service able to correlate identity, cont
 
 The ability to push authorization policies to other enterprise systems, such as XACML policies to an ESB, is supported but not implemented/exposed.
 
+## Using the Internal Authorization Service
+
+The Internal Authorization Service is fairly straightforward to use.  Most methods are strongly typed and can be used to check specific access.
+
+The following is an example of how the service is used.
+
+1. Given some UserType userA,
+2. And, given some DirectoryGroupType directoryA,
+3. Check to see if userA can view directoryA:
+    boolean canView = AuthorizationService.canViewGroup(userA, directoryA);
+
+Within the service, the logic pattern used by canViewGroup is consistent across most of the predefined CRUD operation checks:
+
+1. Does userA own directoryA?
+2. Is directoryA a DATA or BUCKET group and is userA a data administrator in directoryA's organization?
+3. Is directoryA a ACCOUNT group and is userA an account administrator in directoryA's organization?
+4. Is the user in the GroupReaderRole in directoryA's organization?
+5. Is the user Effectively Authorized with the ViewGroup permission for directoryA in directoryA's organization?  The ViewGroup permission may have been directly assigned to userA on directoryA, or userA may be in a role directly or indirectly affected by the ViewGroup permission for directoryA.
+
+Except in some holdover cases, the Internal Authorizaton Service should not be querying for participations (refer to the Account Manager Participation Access Control page).
+
 ## Using the Effective Authorization Service
 
-The Effective Authorization Service includes a number of protected methods which are exposed through the AccountManagerDataAccess AuthorizationService class.  The latter includes additional business logic for determining whether and when to consult the EffectiveAuthorizationService class.
+The Effective Authorization Service includes a number of public and protected methods which are used to build entitlement caches, and make and cache entitlement assertions.  Where the Internal Authorization Service is specific to Account Manager operations and, in most cases, predefined roles and permissions, the Effective Authorization Service can be used for generic entitlement assertions.
 
-The following is an example of the business logic used to evaluate whether an authenticated user is authorized to view a group.
+The Effective Authorization Service makes heavy use of a set of database views, tables, and functions that are coded to particular entity types.  In the original version of Account Manager, all participation information was stored in a single table, but this was later extruded into entity specific tables for a variety of reasons.  While this doesn't make it easier to add new entity types to the evaluation process, it does keep all of the participation data separate.
 
-1. Does the user own the group?
-2. Is the group a DATA or BUCKET group and is the user a data administrator in their organization?
-3. Is the group a ACCOUNT group and is the user an account administrator in their organization?
-4. Is the user in the GroupReaderRole in their organization?
-5. Is the user Effectively Authorized with the ViewGroup permission for the specified group in their organization?  The ViewGroup permission may have been directly for the user on the specified group, or the user may be in a role directly or indirectly affected by the ViewGroup permission for the specified group.
+The following example shows how the Effective Authorization Service is used to determine if some UserType userA has some BasePermissionType permissionA on some DirectoryGroupType directoryA.
 
-In most cases, the AuthorizationService should be used instead of directly using the EffectiveAuthorizationService.  However, if it's deemed necessary to rebuild the authorization caches, this can be done with the EffectiveAuthorizationService.
+     EffectiveAuthorizationService.getGroupAuthorization(userA, directoryA, new BasePermissionType[] { permissionA } );
+
+And, the following example shows how to determine if some UserType userA has some BaseRoleType roleA.
+
+     EffectiveAuthorizationService.getIsUserInEffectiveRole(roleA, userA);
+
+When determining access for internal objects and operations, use the Internal Authorization Service, which will invoke the Effective Authorization Service as needed.  When determining access for custom entitlements, use the Effective Authorization Service.
 
 ## Using Authorization as a Service (Azaas)
 
