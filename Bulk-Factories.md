@@ -73,20 +73,21 @@ The following example shows how a set of groups, roles, and authorization inform
     List<String> debugRoles = new ArrayList<String>();
     for(int i = 0; i < 10;i++){
         String name = UUID.randomUUID().toString();
-	UserRoleType role = Factories.getRoleFactory().newUserRole(testUser, name,baseRole);
+        UserRoleType role = Factories.getRoleFactory().newUserRole(testUser, name,baseRole);
         BulkFactories.getBulkFactory().createBulkEntry(sessionId, FactoryEnumType.ROLE, role);
         debugRoles.add(name);
         /// Note: because the role has a bulk id, the Role Participation Factory will perform a _dirty write_ on the participation, which spools the entry into the bulk factory.
-	RoleService.addUserToRole(testUser, role);
-	RoleService.addUserToRole(testUser2, role);
+        RoleService.addUserToRole(testUser, role);
+        RoleService.addUserToRole(testUser2, role);
     }
 
     /// Create 10 bulk directories
     Map<String,Long> bulkNameId = new HashMap<String,Long>();
     for(int i = 0; i < 10; i++){
         DirectoryGroupType group = Factories.getGroupFactory().newDirectoryGroup(testUser,UUID.randomUUID().toString(), dir, testUser.getOrganization());
-    BulkFactories.getBulkFactory().createBulkEntry(sessionId, FactoryEnumType.GROUP, group);
-    /// Give testUser2 permission on the new group    AuthorizationService.switchGroup(testUser,testUser2,group,AuthorizationService.getViewDataPermission(testUser.getOrganization()),true);
+        BulkFactories.getBulkFactory().createBulkEntry(sessionId, FactoryEnumType.GROUP, group);
+    /// Give testUser2 permission on the new group
+        AuthorizationService.switchGroup(testUser,testUser2,group,AuthorizationService.getViewDataPermission(testUser.getOrganization()),true);
         for(int r = 0; r < debugRoles.size();r++){
             /// Give the role access to the group
             AuthorizationService.switchGroup(testUser,(UserRoleType)Factories.getRoleFactory().getUserRoleByName(debugRoles.get(r),baseRole,baseRole.getOrganization()),group,AuthorizationService.getViewDataPermission(testUser.getOrganization()),true);
