@@ -11,32 +11,24 @@ The following entity factories include bulk factory capabilities.
 * Account
 * Address
 * Contact
-* ContactInformation
-* ContactInformationParticipation
-* Data
-* DataParticipation
+* ContactInformation and ContactInformationParticipation
+* Data and DataParticipation
 * Fact
-* Function
+* Function and FunctionParticipation
 * FunctionFact
-* FunctionParticipation
-* Group
-* GroupParticipation
+* Group and GroupParticipation
 * Operation
 * Pattern
 * Permission
-* Person
-* PersonParticipation
-* Policy
-* PolicyParticipation
-* Role
-* RoleParticipation
-* Rule
-* RuleParticipation
+* Person and PersonParticipation
+* Policy and PolicyParticipation
+* Role and RoleParticipation
+* Rule and RuleParticipation
 * Statistics
 * Tag
 * TagParticipation
 * User
 
-== Recovering From Errors
+## Recovering From Errors
 
 Data level transactions are not yet implemented in the Bulk Factory operations, so an error on one insert operation may create a corrupted dataset.  However, because most data can be segmented by group, parent, and organization, then recovery and reloading is straightforward.
