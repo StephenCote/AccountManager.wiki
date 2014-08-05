@@ -29,3 +29,5 @@ The following conceptual model describes the relationship of PAC data.
 * [{ParticipationId}-{ParticipantType}-{ParticipantId}] = {Participant} : A participant is a unique object Id of a specified type to a participation.
 * Data, Groups and Roles can be Affected. Affect types (word choice aside) currently include granting and denying permission to the participation.
 * Participations may not transcend the organization level.
+
+In most cases, the participation model is abstracted through the use of the available factories and services.  In some cases, such as when dealing with bulk operations, it may be necessary to work directly with the ParticipantType objects.
