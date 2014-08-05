@@ -57,6 +57,8 @@ And, the following example shows how to determine if some UserType userA has som
 
 When determining access for internal objects and operations, use the Internal Authorization Service, which will invoke the Effective Authorization Service as needed.  When determining access for custom entitlements, use the Effective Authorization Service.
 
+The Effective Authorization Service correlates entitlement information into detailed entitlement facts across a role hierarchy.  The correlated information is exposed through a set of views, backed by the precomputed cache tables, that the Effective Authorization Service uses to  make entitlement assertions.  For example, the _dataAccountRights_ view would show a correlated relationship of AccountType accountA having BasePermissionType permissionA for DataType dataA, even though there may be several indirect levels of reference to the relationship.
+
 ## Using Authorization as a Service (Azaas)
 
 Authorization as a Service is relatively straightforward to configure.  And, because Account Manager includes bulk import capabilities, it is possible to push in large volumes of identity management identities, services, entitlements, and accounts for evaluation.  The capabilities included with Account Manager are only the foundation.  Refer to the _Rocket_ system for enhanced capabilities.
