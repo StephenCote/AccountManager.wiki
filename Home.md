@@ -6,6 +6,8 @@
 
 [Account Manager Services](https://github.com/StephenCote/AccountManager/wiki/Account-Manager-Services) - Description of the Account Manager services application.
 
+[Bulk Factories](https://github.com/StephenCote/AccountManager/wiki/Bulk-Factories) - Description of the bulk operation capabilities.
+
 ## Authorization
 [Participation Access Control](https://github.com/StephenCote/AccountManager/wiki/Participation-Access-Control) - Description of the internal data-level model for storing entitlement information.
 
