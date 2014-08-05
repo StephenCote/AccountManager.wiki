@@ -31,3 +31,20 @@ The following conceptual model describes the relationship of PAC data.
 * Participations may not transcend the organization level.
 
 In most cases, the participation model is abstracted through the use of the available factories and services.  In some cases, such as when dealing with bulk operations, it may be necessary to work directly with the ParticipantType objects.
+
+## Role Based Access Control
+
+RBAC is implemented by defining a role of a particular type, optionally populating that role with members, and assigning the role to participate on a particular object with a specific affect.  The following example illustrates the association.  All of the data access operations are provided through the factories, so there is no need to hand code any direct data manipulation.
+
+Given some AccountType accountA that is a member of AccountGroupType groupA, and where groupA is a member of AccountRoleType roleA, grant BasePermissionType permissionA to roleA on DataType dataA.
+
+* AccountRoleType roleA - stored in the Roles table.
+* AccountGroupType groupA - stored in the Groups table
+* AccountType accountA - stored in the Accounts table.
+* AccountParticipantType partA - Relates groupA with accountA, stored in the GroupParticipation table
+* GroupParticipantType partB - Relates roleA with groupA, stored in the RoleParticipation table
+* BasePermissionType permissionA - stored in the Permissions table
+* DataType dataA - stored in the Data table.
+* RoleParticipantType partC - Relates roleA with dataA and permissionA, stored in the DataParticipation table
+
+The above creates a _direct_ relationship between dataA and roleA and permissionA, and an _indirect_ relationship between dataA and accountA and permissionA.  The Effective Authorization Service correlates this information into detailed entitlement facts across a role hierarchy.  The correlated information is exposed through a set of views, backed by the precomputed cache tables, that the Effective Authorization Service uses to  make entitlement assertions.  For example, the _dataAccountRights_ view would show the correlated relationship of accountA having permissionA for dataA, even though there were several indirect references to creating that relationship.
