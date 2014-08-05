@@ -1,16 +1,22 @@
 ## Introduction
 
-Account Manager 5 includes two types of Authorization Service: The internal _Effective Authorization Service_ and the external _Authorization as a Service_, exposed through the Policy Service layer.
+Account Manager 5 includes several types of Authorization Service: The _Internal Authorization Service_, _Effective Authorization Service_ , and external facing _Authorization as a Service_.
+
+### Internal Authorization Service Overview
+
+The Internal Authorization Service is used for making assertions against predefined roles and permissions.  Predefined roles include administrators and service users who require specific capabilities, such as creating certain types of objects in certain locations.
+
+This service includes utilities for switching permission assignments, and asserting CRUD operations (the affects) against Group, Data, and Role types (the participations) for Users, Accounts, Persons, and Roles (the participants).
 
 ### Effective Authorization Service Overview
 
-The Effective Authorization Service is used for *internal* authorization evaluations. Internal evaluations are those that apply to Account Manager data and operations.
+The Effective Authorization Service is used for *internal* authorization evaluations and for asserting entitlements against hierarchical or linked entities. Internal evaluations are those that apply to Account Manager data and operations.
 
 The Effective Authorization Service evaluates entity level and role-hierarchy permission assignments and caches those results into a series of fact tables.  A set of views are provided that return authorized views of data and groups by role, user, and account.  The caches are rebuilt for specific entities when role and group membership or permission assignments change.
 
 ### Authorization as a Service (Azaas) Overview
 
-Authorization as a Service (Azaas) is a service able to correlate identity, context and operational facts with a rule-driven policy, and produce a decision for an authorized claimant.  The service is exposed as a simple API to assert authorization, and optionally export entitlement and authorization policies back to identity and enforcement systems. Authorization as a Service is comprised of a lightweight rules engine, and simplified policy discovery and evaluation.  Because the Account Manager data structure is pan-organization, the factory layers are designed to not cross organization boundaries, and the policy structure is normalized, the authorization service can cater to multiple organizations without cross-organization data contamination.
+Authorization as a Service (Azaas) is a service able to correlate identity, context and operational facts with a rule-driven policy, and produce a decision for an authorized claimant.  The service is exposed through the _Policy Service_ as a simple API to assert authorization, and optionally export entitlement and authorization policies back to identity and enforcement systems. Authorization as a Service is comprised of a lightweight rules engine, and simplified policy discovery and evaluation.  Because the Account Manager data structure is pan-organization, the factory layers are designed to not cross organization boundaries, and the policy structure is normalized, the authorization service can cater to multiple organizations without cross-organization data contamination.
 
 The ability to push authorization policies to other enterprise systems, such as XACML policies to an ESB, is supported but not implemented/exposed.
 
