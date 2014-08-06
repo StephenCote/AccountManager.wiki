@@ -94,7 +94,9 @@ The following javascript demonstrates how a policy is created and modified.
 
 ### Creating Rules
 
-A rule defines one or more sub-rules, one or more patterns, the relation condition (ANY, ALL, NONE), and the evaluation type (PERMIT, DENY)
+A rule defines one or more sub-rules, one or more patterns, the relation condition (ANY, ALL, NONE), and the evaluation type (PERMIT, DENY).
+
+The combination of the condition and evaluation type determines how the patterns will be processed.  Once a successful state is achieved based on the condition and evaluation type, then processing will end for that rule.
 
 #### Rule Example
 
@@ -104,7 +106,14 @@ The following example shows how a rule is created for the policy, and then modif
 
 ### Creating Patterns
 
-A pattern defines a pair of facts, a comparator, and a type that determines how the facts are compared.  A pattern can be an expression, which compares reconstituted fact values; an operation, which is custom code or an external decision point, that evaluates the facts; or a function, which is custom script.  
+A pattern defines a pair of facts, a comparator, and a type that determines how the facts are compared.  A pattern can be an expression, which compares reconstituted fact values; an operation, which is custom code or an external decision point, that evaluates the facts; or a function, which is custom script.
+
+Patterns can have the following type, which determines how the pattern is processed.
+
+* FUNCTION.  A function will be invoked.
+* OPERATION.  A predefined operation will be invoked.
+* EXPRESSION.  A value comparison will be made.
+* AUTHORIZATION.  An authorization check will be performed.
 
 #### Pattern Example
 
@@ -121,6 +130,9 @@ A fact is a direct or indirect statement of value.  Currently, the following fac
 * ATTRIBUTE. The fact refers to an Account Manager object attribute.
 * OPERATION. The fact refers to a predefined operation.
 * PARAMETER. The fact refers to a value that is expected to be provided.
+* GROUP. The fact refers to a Group object, which may overlap with setting the .factoryType property to GROUP.
+* PERMISSION. The fact refers to a permission.
+* ROLE. The fact refers to a Role object, which may overlap with setting the .factoryType property to ROLE.
 
 In addition, facts that refer directly or indirectly to Account Manager objects need to specify the factory type.
 
