@@ -9,7 +9,7 @@
 [Bulk Factories](https://github.com/StephenCote/AccountManager/wiki/Bulk-Factories) - Description of the bulk operation capabilities.
 
 ## Authorization
-[Authorization Service](https://github.com/StephenCote/AccountManager/wiki/Authorization-Service) - Description of the internal Effective Authorization and external Authorization as a Service (Azaas) capabilities.
+[Authorization Overview](https://github.com/StephenCote/AccountManager/wiki/Authorization-Overview) - Description of the internal Effective Authorization and external Authorization as a Service (Azaas) capabilities.
 
 ## Examples
 
