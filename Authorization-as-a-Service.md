@@ -1,39 +1,8 @@
-## Introduction
-
-Account Manager 5 includes several types of Authorization Service: The _Internal Authorization Service_, _Effective Authorization Service_ , and external facing _Authorization as a Service_.
-
-
-### Effective Authorization Service Overview
-
-The Effective Authorization Service is used for asserting entitlements against hierarchical or linked entities.
-
-The Effective Authorization Service evaluates entity level and role-hierarchy permission assignments and caches those results into a series of fact tables.  A set of views are provided that return authorized views of data and groups by role, user, and account.  The caches are rebuilt for specific entities when role and group membership or permission assignments change.
-
-### Authorization as a Service (Azaas) Overview
+## Overview
 
 Authorization as a Service (Azaas) is a service able to correlate identity, context and operational facts with a rule-driven policy, and produce a decision for an authorized claimant.  The service is exposed through the _Policy Service_ as a simple API to assert authorization, and optionally export entitlement and authorization policies back to identity and enforcement systems. Authorization as a Service is comprised of a lightweight rules engine, and simplified policy discovery and evaluation.  Because the Account Manager data structure is pan-organization, the factory layers are designed to not cross organization boundaries, and the policy structure is normalized, the authorization service can cater to multiple organizations without cross-organization data contamination.
 
 The ability to push authorization policies to other enterprise systems, such as XACML policies to an ESB, is supported but not implemented/exposed.
-
-
-
-## Using the Effective Authorization Service
-
-The Effective Authorization Service includes a number of public and protected methods which are used to build entitlement caches, and make and cache entitlement assertions.  Where the Internal Authorization Service is specific to Account Manager operations and, in most cases, predefined roles and permissions, the Effective Authorization Service can be used for generic entitlement assertions.
-
-The Effective Authorization Service makes heavy use of a set of database views, tables, and functions that are coded to particular entity types.  In the original version of Account Manager, all participation information was stored in a single table, but this was later extruded into entity specific tables for a variety of reasons.  While this doesn't make it easier to add new entity types to the evaluation process, it does keep all of the participation data separate.
-
-The following example shows how the Effective Authorization Service is used to determine if some UserType userA has some BasePermissionType permissionA on some DirectoryGroupType directoryA.
-
-     EffectiveAuthorizationService.getGroupAuthorization(userA, directoryA, new BasePermissionType[] { permissionA } );
-
-And, the following example shows how to determine if some UserType userA has some BaseRoleType roleA.
-
-     EffectiveAuthorizationService.getIsUserInEffectiveRole(roleA, userA);
-
-When determining access for internal objects and operations, use the Internal Authorization Service, which will invoke the Effective Authorization Service as needed.  When determining access for custom entitlements, use the Effective Authorization Service.
-
-The Effective Authorization Service correlates entitlement information into detailed entitlement facts across a role hierarchy.  The correlated information is exposed through a set of views, backed by the precomputed cache tables, that the Effective Authorization Service uses to  make entitlement assertions.  For example, the _dataAccountRights_ view would show a correlated relationship of AccountType accountA having BasePermissionType permissionA for DataType dataA, even though there may be several indirect levels of reference to the relationship.
 
 ## Using Authorization as a Service (Azaas)
 
