@@ -12,11 +12,11 @@ The Effective Authorization Service makes heavy use of a set of database views, 
 
 The following example shows how the Effective Authorization Service is used to determine if some UserType userA has some BasePermissionType permissionA on some DirectoryGroupType directoryA.
 
-     EffectiveAuthorizationService.getGroupAuthorization(userA, directoryA, new BasePermissionType[] { permissionA } );
+    EffectiveAuthorizationService.getGroupAuthorization(userA, directoryA, new BasePermissionType[] { permissionA } );
 
 And, the following example shows how to determine if some UserType userA has some BaseRoleType roleA.
 
-     EffectiveAuthorizationService.getIsUserInEffectiveRole(roleA, userA);
+    EffectiveAuthorizationService.getIsUserInEffectiveRole(roleA, userA);
 
 When determining access for internal objects and operations, use the Internal Authorization Service, which will invoke the Effective Authorization Service as needed.  When determining access for custom entitlements, use the Effective Authorization Service.
 
