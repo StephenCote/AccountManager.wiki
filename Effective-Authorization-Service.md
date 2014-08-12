@@ -21,3 +21,23 @@ And, the following example shows how to determine if some UserType userA has som
 When determining access for internal objects and operations, use the Internal Authorization Service, which will invoke the Effective Authorization Service as needed.  When determining access for custom entitlements, use the Effective Authorization Service.
 
 The Effective Authorization Service correlates entitlement information into detailed entitlement facts across a role hierarchy.  The correlated information is exposed through a set of views, backed by the precomputed cache tables, that the Effective Authorization Service uses to  make entitlement assertions.  For example, the _dataAccountRights_ view would show a correlated relationship of AccountType accountA having BasePermissionType permissionA for DataType dataA, even though there may be several indirect levels of reference to the relationship.
+
+## Managing The Authorization Cache
+
+When _participations_ change for accounts, persons, users, data, groups, and any other participation table that makes use of _Effective Authorization_, the caches for the changed entities must be be rebuilt.  Changed objects can be added to a queue of changes by _pending_ the update.  For example, if the entitlements for a DataType entity change, the following code would pend the object for a cache rebuild.
+
+    DataType data = ...;
+    EffectiveAuthorizationService.pendDataUpdate(data);
+
+Once all desired changes are made, rebuild the _pending_ cache:
+
+    EffectiveAuthorizationService.rebuildPendingRoleCache();
+
+Alternately, the cache for an entire organization can be rebuilt:
+
+    OrganizationType org = ...;
+    EffectiveAuthorizationService.rebuildRoleCache(org);
+
+Or, the entire cache across all organizations can be rebuilt:
+
+    EffectiveAuthorizationService.rebuildCache();
