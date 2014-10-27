@@ -16,6 +16,10 @@ The Azaas service supports authorization assertions including _effective_ role m
 
 An example API is included in the AccountManagerExample web application.  To use the examples, configure the example web application, authenticate, and then open up either the Active Source viewer or your preferred browser JavaScript console.  Instructions are included on the Account Manager Example wiki page.
 
+### Uniform Resource Name (URN)
+
+Authorization objects use Uniform Resource Names, or URNs, for reference.  In the original version, the URNs were created manually or automatically through the client script. In the current version, URNs are created automatically at the data level and cannot be overwritten with a custom value.
+
 ### Creating Policies
 
 A policy is described by a persistent **policy** object, a dynamic **policy definition** suitable for public consumption, and **policy request** and **policy response** objects used to send and receive decision information.
@@ -101,7 +105,7 @@ The following example shows how the two requisite facts are defined for a patter
 
 ### Creating Policy Requests
 
-A policy request identifies the _urn_ of a policy (unique to an organization Account Manager), the policy organization path, and any values for the supplied fact stubs.  Policy requests can be crafted with information described by a policy definition.
+A policy request identifies the _urn_ of a policy (auto-generated, unique to an organization Account Manager), the policy organization path, and any values for the supplied fact stubs.  Policy requests can be crafted with information described by a policy definition.
 
 #### Policy Definition Example
 
@@ -115,7 +119,7 @@ The following example shows how to request a policy definition.
 Introspecting the definition will reveal the meta information.
 
     parameters = (object) [object Object]
-    urn = (string) urn:am5.steve.policies.ipfacttest
+    urn = (string, auto-generated) urn:am5.steve.policies.ipfacttest
     expires = (number) 1405708906422
     decisionAge = (number) 10
     enabled = (boolean) true
@@ -150,7 +154,7 @@ Introspecting the response will reveal the meta information.
 
     patternChain = (object) urn:am5.steve.patterns.badpattern
     response = (string) PERMIT
-    urn = (string) urn:am5.steve.policies.ipfacttest
+    urn = (string, auto-generated) urn:am5.steve.policies.ipfacttest
     expires = (number) 1405717686558
     score = (number) 0
 
