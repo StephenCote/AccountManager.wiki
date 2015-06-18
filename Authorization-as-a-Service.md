@@ -216,9 +216,9 @@ The policy request for Bob Loblaw fails because bob's account's MustHaveAttribut
 
 One part of the previous example that may seem uncertain is the value of the sourceUrl.  How could a service client ever know where the accounts are located in Account Manager, and should they even care?  That is where the _Rocket System_ comes into play.
 
-### Rocket System ###
+### Rocket Library ###
 
-The Rocket System extends Account Manager with an object-oriented PDLC infrastructure including pre-configuration for multi-user and multi-environment organizations.  Identity and Access Management (IAM) entity and attribute data can be imported into the _Rocket_ system without having to hand-write the authorization checks or manage data separation.
+The [Rocket Library](https://github.com/StephenCote/Rocket) extends Account Manager with an object-oriented PDLC infrastructure including pre-configuration for multi-user and multi-environment organizations.  Identity and Access Management (IAM) entity and attribute data can be imported into the _Rocket_ library without having to hand-write the authorization checks or manage data separation.
  
 _Rocket_ makes the Account Manager Azaas capabilities better suited for large enterprises with multiple environments and a need for different data dimensions, and/or to support multiple enterprises side-by-side in the same deployment.
 
