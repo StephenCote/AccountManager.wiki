@@ -1,8 +1,12 @@
 ## What Is Account Manager?
 
-Account Manager is a multi-organization and multi-user data management library. It defines its own user directory, security model, authorization service, and data organization. A broad methodology is used to define groups, tags, permissions, and roles. AccountManager is in its fifth version. It was written to address a need for a lightweight service that could store variant data (a la a CRM) with different levels of permissions and encryption applied, and to support complex permission relationships.
+Account Manager is a multi-organization and multi-user management library. It defines a logically separated identity repository, generic data and grouping models, hierarchical authorization model utilizing roles, groups, and permissions, and a suite of business and process related objects intended to capture business process and identity management information.
 
-## Why Not Use An LDAP?
+AccountManager is in its fifth version. It was written to address a need for a lightweight service that could store variant data (a la a CRM) with different levels of permissions and encryption applied, and to support complex permission relationships.  Over time it has evolved to support community-orientated vectors of identity and process information in order to analyze and manipulate complex identity management ecosystems, define policy evaluation across hierarchical entitlements, and protect designated information at rest. 
+
+The target consumer of this library are those desiring to stage multi-tenant identity services.  While this library is not itself an identity management solution, lacking the bevy of integration points, interfaces, and workflow engines, it is able to ingest multiple dimensions of identity information from other identity management solutions.
+
+## Why Not Use A Directory service?
 
 Account Manager is built to support a number of operations and structures that are better expressed in a relational database than in a directory.
 
@@ -10,15 +14,23 @@ Account Manager is built to support a number of operations and structures that a
 
 The Account Manager schema and factory layers has been evolving over twelve years, before NoSQL was available.  It will certainly be considered in the future.
 
+## Why Not Use The Cloud?
+
+You can deploy this wherever you want.
+
+## Why Not Use A Cloud Directory?
+
+See remark on directory service.
+
 ## Why Not Use X Framework For The UI?
 
 Custom UIs can be written using any preferred framework.
 
-The example UIs are abstracted using a concept I call Unified Web Model (UWM). The current backing framework is Hemi. The Hemi JavaScript Framework does what I want from a UI framework (service and object management), the way I want it done, and has been doing it a long time before other frameworks were around.  That said, other frameworks are better at the UI widgets and can interoperate just fine with Hemi's Template features.
+The example UI is just that - an example.  I used my own framework for the example interface, and all of the basic CRUD views use this framework.  However, everything is driven by the same set of common services so it was be straightforward to adapt to any desired UI framework.
 
 ### Versions
 #### Current Version
-The current version is Account Manager 5, and is written in Java.  Key project dependencies include Bouncy Castle crypto libraries, JBoss 7.x application server, and PostgreSQL 9.x database.
+The current version is Account Manager 5.2, and is written in Java.  Key project dependencies include Bouncy Castle crypto libraries, JBoss 7.x application server, and PostgreSQL 9.x database.
 
 #### Previous Version
 The previous version, Account Manager 4, is written in C# for both ASP.NET and Mono and SQL Server 2005 and later.  
