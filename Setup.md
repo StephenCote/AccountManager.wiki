@@ -18,6 +18,9 @@ Configure the database as desired for your environment and anticipated use.
 ## Container
 ### JAAS Configuration
 Add a jaas.conf configuration file to the CATALINA_HOME/conf with the following contents:
+
 `AccountManagerService {`
+
 `    org.cote.jaas.AM5LoginModule required debug=true;`
+
 `};`
