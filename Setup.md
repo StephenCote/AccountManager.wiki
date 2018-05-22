@@ -110,5 +110,7 @@ Complete the following steps to deploy the AccountManagerService application.
    ** mvn clean package
 * Copy target/AccountManagerService.war to CATALINA_HOME/webapps
    * Alternately, import the projects into your preferred IDE and deploy from there.  If using an IDE, remember to include the jaas.conf parameter in the startup arguments.
-
+* Test the web application:
+   * Use a web browser to access http://localhost:8080/AccountManagerService
+      * Note, while SSL configuration guidance is not included here
 
