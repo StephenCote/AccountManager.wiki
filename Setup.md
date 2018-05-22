@@ -35,6 +35,34 @@ Update _AccountManagerService/src/main/webapp/META-INF/context.xml_ and adjust t
 
 Update the database connection settings in the following properties for use with the console application (required for initial setup) and integration tests.
 
-* Accelerant/src/test/resources/resource.properties
-* AccountManagerConsole/src/main/resources/resource.properties
-* AccountManagerDataAccess/src/test/resources/resource.properties
+* _Accelerant/src/test/resources/resource.properties_
+* _AccountManagerConsole/src/main/resources/resource.properties_
+* _AccountManagerDataAccess/src/test/resources/resource.properties_
+
+# Build
+## AccountManager uses maven for builds.  A parent pom is provided to build and install or package everything, but for the initial build and completing preparation steps it may be helpful to build each library independently.
+
+## First Time Preparation
+Schema defined by AccountManagerObjects and Propellant uses the _jaxb2-primitive-fixer-plugin_ as part of the build and it's necessary to add this dependency to the maven repository.  Use the provided example script,  AccountManagerObjects/src/lib/installToMaven.sh as a guide to add the _jaxb2-primitive-fixer-plugin-1.0.0-SNAPSHOT.jar_ dependency.
+
+## Build and Install
+
+Run `mvn clean install` for the following, in the following order:
+
+* AccountManagerObjects
+** Contains the core AccountManager object model
+* AccountManagerUtil
+** Contains common utility, cryptographic, and non-persistent factories.  **Note:** Cryptography is largely handled by bouncycastle and openssl.  No custom cryptography implementations are provided.
+* AccountManagerDataAccess
+* Contains core data-access factories and common service classes.
+* Propellant
+** Contains the extension community object model.
+* Accelerant
+** Contains the community data-access factories and extensions service classes.
+
+Run `mvn clean package` for the following. Install is desired for your environment and deployment methodolodgy.
+
+* AccountManagerConsole
+** Contains the console application used to configure the database schema, populate default organizations, and add initial users.
+* AccountManagerService
+** Basic web interface and REST service end points.
