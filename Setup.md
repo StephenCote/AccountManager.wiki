@@ -1,6 +1,7 @@
 # Dependent Services
 ## Database
 * PostgreSQL 9.4 or later
+* *Use a dedicated database.  Do not intermix this schema with other schemas.*
 ## Application Container
 * Tomcat 8 or later
 * Note: JBoss/WildFly, Liberty, and other JEE container support is not presently maintained.  Account Manager will run on these containers, but special consideration is required for the database and bouncycastle libraries, connection pool configuration, and login configuration
@@ -10,11 +11,19 @@
 Configure the database as desired for your environment and anticipated use.
 ### Required capabilities
 * Service account must be able to authenticate to the database
-* Service account must be able to create tables, views, and extensions
+* Service account must be able to create tables, views, extensions and access relations
 * Service account **does not** need to be able to create database roles, create database users, or change database credentials
+* To get started, it is simple enough to grant all privileges on the database to the service user.  For example:
+   * `grant all privileges on database devdb to devuser;`
+   * A detailed map of the specific entitlements needed by the service account aren't provided at the moment.
 ### Default Configuration
 * Database name: devdb
 * Service account: devuser
+### Extensions
+The following extension needs to be created on the database as a super user.
+
+`CREATE EXTENSION IF NOT EXISTS "uuid-ossp"`;
+
 ## Container
 ### JAAS Configuration
 Add a jaas.conf configuration file to the CATALINA_HOME/conf with the following contents:
@@ -53,17 +62,27 @@ Run `mvn clean install` for the following, in the following order:
 * AccountManagerObjects
      * Contains the core AccountManager object model
 * AccountManagerUtil
-** Contains common utility, cryptographic, and non-persistent factories.  **Note:** Cryptography is largely handled by bouncycastle and openssl.  No custom cryptography implementations are provided.
+     * Contains common utility, cryptographic, and non-persistent factories.  **Note:** Cryptography is largely handled by bouncycastle and openssl.  No custom cryptography implementations are provided.
 * AccountManagerDataAccess
-* Contains core data-access factories and common service classes.
+     * Contains core data-access factories and common service classes.
 * Propellant
-** Contains the extension community object model.
+     * Contains the extension community object model.
 * Accelerant
-** Contains the community data-access factories and extensions service classes.
+     * Contains the community data-access factories and extensions service classes.
 
 Run `mvn clean package` for the following. Install is desired for your environment and deployment methodolodgy.
 
 * AccountManagerConsole
-** Contains the console application used to configure the database schema, populate default organizations, and add initial users.
+     * Contains the console application used to configure the database schema, populate default organizations, and add initial users.
 * AccountManagerService
-** Basic web interface and REST service end points.
+     * Basic web interface and REST service end points.
+
+# First Time Configuration
+
+* Open a shell to _AccountManagerConsole/target_ (packaged in the previous step).
+* Run `java -jar AccountManagerConsole.jar -testConnection` to verify the connection settings in _AccountManagerConsole/src/main/resources/resource.properties_.
+* Run the following command to configure the database.  *WARNING:* This will erase all tables in the database.  The first invocation is a test.  The second invocation adds the -confirm flag to execute the changes.
+   * Pre-Check: Extension created and privileges granted to the service account?  If not, check the database configuration section.
+   * Anticipated error: The following error will initially appear when the schema has not yet been loaded.  This is expected. `ERROR: relation "organizations" does not exist`
+   * call java -jar AccountManagerConsole.jar -setup -rootPassword password -schema "{git}/AccountManager/db/postgres/AM6_PG9_Schema.sql" -rocketSchema "{git}/AccountManager/db/postgres/Rocket_PG9_Schema.sql"
+   * call java -jar AccountManagerConsole.jar -setup -rootPassword password -schema "{git}/AccountManager/db/postgres/AM6_PG9_Schema.sql" -rocketSchema "{git}/AccountManager/db/postgres/Rocket_PG9_Schema.sql" -confirm
