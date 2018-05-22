@@ -35,9 +35,55 @@ The result is: `triage (am:data:firstcontact:data:home.testfoo.bar..vault:dhjpyw
 
 From the example UI, the same information can be discovered by finding the group, and then listing the data in the group.
 
-> /// Find the vault group
-> var oVaultGroup = AM6Client.find("GROUP","DATA","/Home/test@foo.bar/.vault");
+    /// Find the vault group
+    var oVaultGroup = AM6Client.find("GROUP","DATA","/Home/test@foo.bar/.vault");
 
-> /// Fetch the first 10 results
-> var aVaultList = AM6Client.list("DATA",oVaultGroup.objectId,0,10);
+    /// Fetch the first 10 results
+    var aVaultList = AM6Client.list("DATA",oVaultGroup.objectId,0,10);
 
+# Vaulting Data
+
+Data may be protected with the vault several ways.  The easiest way is to the console to import data and designate it to be vaulted, or set the _urn_ of a vault on a DataType object prior to adding or updating it through the REST service.
+
+## Importing and Vaulting Data With The Console
+
+The following demonstrates how the console application can be used to import data and protect it with a designated vault.
+
+     java -jar AccountManagerConsole.jar -organization /FirstContact -username test@foo.bar -password password -importData "/path/to/local/files" -path "~/Data" -vault -urn "am:data:firstcontact:data:home.testfoo.bar..vault:dhjpywdl"
+
+The _-path_ value will be emitted as needed, so long as it is in an authorized location for the user.  For large files, a special flag exists, _-pointer_, which comes with a number of restrictions.  Specifying _-pointer_ will store the path to the file, but not the file contents itself.  However, due to the security implications of having this type of capability, data created as a pointer can only be read or deleted through the REST service.
+
+## Creating and Vaulting Data With The REST Services
+
+Using the demo UI as a starting point, use the included or your preferred JavaScript console to execute the following script to find a vault _urn_, create a new data object, and add that data object.
+
+    /// Find the vault group
+    var oVaultGroup = AM6Client.find("GROUP","DATA","/Home/test@foo.bar/.vault");
+
+    /// Get a named vault in the vault group
+    var oVault = AM6Client.getByName("DATA", oVaultGroup.objectId, "triage");
+
+    /// Create a new data object
+    var oDataGroup = AM6Client.find("GROUP", "DATA", "~/Data");
+    var sTextData = "The message to protect.";
+    var oData = new org.cote.objects.dataType();
+    oData.name = "Test data";
+    oData.blob = true;
+    oData.groupPath = oDataGroup.path;
+    oData.nameType = "DATA";
+    oData.dataBytesStore = uwm.base64Encode(sTextData);
+    oData.mimeType = "text/plain";
+    oData.description = "";
+    oData.createdDate = new Date();
+    oData.modifiedDate = oData.createdDate;
+    oData.expiryDate = oData.createdDate;
+    oData.vaulted = true;
+    oData.vaultId = oVault.urn;
+
+    var bUpdated = AM6Client.update("DATA", oData);
+
+Next time you read the data, you will see that another property has been set on the object: _keyId_.  The _keyId_ was an on-demand created cipher created to protect this data object, which is encrypted with the specified vault public key. 
+ To access the data, the vault private key is deciphered with the vault secret and used to decrypt the data key, which in turn is used to decipher the data blob value.  From the end-user perspective, though, it's transparent.
+
+     var oDataGroup = AM6Client.find("GROUP", "DATA", "~/Data");
+     var oData = AM6Client.getByName("DATA", oDataGroup.objectId, "Test data");
