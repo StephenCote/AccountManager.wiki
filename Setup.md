@@ -111,6 +111,19 @@ Complete the following steps to deploy the AccountManagerService application.
 * Copy target/AccountManagerService.war to CATALINA_HOME/webapps
    * Alternately, import the projects into your preferred IDE and deploy from there.  If using an IDE, remember to include the jaas.conf parameter in the startup arguments.
 * Test the web application:
-   * Use a web browser to access http://localhost:8080/AccountManagerService
-      * Note, while SSL configuration guidance is not included here
-
+   * Use a web browser to access https://localhost:8080/AccountManagerService
+      * Note, SSL configuration guidance is not included here.
+      * Also note: Previous versions included specific configuration to block non-SSL authentication attempts.  This has been removed since this should be up to the container configuration anyway.
+   * If the page loads, and the blue toolbar is visible, then proceed to login.  Otherwise, double check the configuration.
+   * If the example password of _password_ was used, click the 'Login Admin' button. Alternately, click 'Login' and complete the following fields.  Note the user name is prefaced with the organization path.
+      * User name: /Development/Admin
+      * Password: {password}
+* Test the example service scripts (requires bash client; Windows users can use the linux subsystem if desired):
+   * Use a console to navigate to AccountManagerConsole/shell
+   * Enter the following to test service connectivity:
+      * `./auth.sh /Development Admin password` peforms an authentication to obtain a refresh token (proper OAuth behavior is lacking).
+         * Verify a token was received.
+      * `./searchGroup.sh /Development Admin "~"` performs a search for the _Admin_ user's _Home Directory_ (within Account Manager, not on an actual file system), using the token obtained in the previous step. 
+         * Verify the AccountManager GroupType object was retrieved.
+      * `./clearLocalAuthorizationCache.sh` removes the locally cached authentication tokens.
+   
