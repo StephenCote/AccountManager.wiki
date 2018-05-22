@@ -1,12 +1,6 @@
-## Notice
-
-The wiki needs to be updated for the latest version, which deprecates the web client and service libraries, and consolidates them into a single service library with a simplified REST interface.
-
-In particular, AccountManagerExample, AccountManagerWeb, Rocket, and RocketWeb are being deprecated in favor of AccountManagerService.   Therefore, attempting to use those clients or services based on the wiki instruction probably won't work.
-
-The wiki will be updated correctly once a few outstanding feature adds are included.
-
 ## Overview
+
+[Account Manager Setup](https://github.com/StephenCote/AccountManager/wiki/Setup) - Instructions to build and setup the Account Manager Service and dependent libraries.
 
 [Account Manager Introduction](https://github.com/StephenCote/AccountManager/wiki/Account-Manager-Introduction) - High Level Introduction
 
