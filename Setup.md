@@ -19,7 +19,7 @@ Configure the database as desired for your environment and anticipated use.
 ### Default Configuration
 * Database name: devdb
 * Service account: devuser
-* Service account password: password
+
 ### Extensions
 The following extension needs to be created on the database as a super user.
 
