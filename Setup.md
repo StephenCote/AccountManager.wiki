@@ -36,9 +36,17 @@ Add a jaas.conf configuration file to the CATALINA_HOME/conf with the following 
 
 _AccountManagerService_ is defined in _AccountManagerService/src/main/webapp/META-INF/context.xml_
 
+Add an entry to the setEnv.bat or setEnv.sh to include a parameter to the jaas.conf file:
+
+`-Djava.security.auth.login.config="%CATALINA_HOME%/conf/jaas.conf"`
+
 ## Service Application Configuration
 
 Update _AccountManagerService/src/main/webapp/META-INF/context.xml_ and adjust the database connection pool settings, database name, and service account name as needed.
+
+## Service Application Dependencies
+
+Deploy the HemiEngine web application to the container.  This is the default web framework used by the example AccountManagerService interface.
 
 ## Console and Test Properties
 
@@ -91,3 +99,16 @@ Run `mvn clean package` for the following. Install is desired for your environme
 * Notes about initial setup
    * The initial setup creates six organizations.  Each organization is logically separate, so there is a fair amount of repetitive churn in the setup log.  This is due to each organization being configured with its own set of permissions, roles, and default users.  There are about a thousand initial objects created.
    * The somewhat slow _Warming up Factories_ step is a schema-inspection step at the factory level, used primarily to expedite object-to-query translation.
+
+# AccountManagerService Configuration
+ 
+Complete the following steps to deploy the AccountManagerService application.
+
+* Confirm database settings.
+   * If the database configuration has not already been made to AccountManagerService/src/main/webapp/META-INF/context.xml, do so now.
+* Package AccountManagerService
+   ** mvn clean package
+* Copy target/AccountManagerService.war to CATALINA_HOME/webapps
+   * Alternately, import the projects into your preferred IDE and deploy from there.  If using an IDE, remember to include the jaas.conf parameter in the startup arguments.
+
+
