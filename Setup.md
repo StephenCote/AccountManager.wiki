@@ -81,8 +81,13 @@ Run `mvn clean package` for the following. Install is desired for your environme
 
 * Open a shell to _AccountManagerConsole/target_ (packaged in the previous step).
 * Run `java -jar AccountManagerConsole.jar -testConnection` to verify the connection settings in _AccountManagerConsole/src/main/resources/resource.properties_.
-* Run the following command to configure the database.  *WARNING:* This will erase all tables in the database.  The first invocation is a test.  The second invocation adds the -confirm flag to execute the changes.
+* Run the following command to configure the database.  *WARNING:* This will erase all tables in the database.  The first invocation is a test.  The second invocation adds the `-confirm` flag to execute the changes.
    * Pre-Check: Extension created and privileges granted to the service account?  If not, check the database configuration section.
    * Anticipated error: The following error will initially appear when the schema has not yet been loaded.  This is expected. `ERROR: relation "organizations" does not exist`
-   * call java -jar AccountManagerConsole.jar -setup -rootPassword password -schema "{git}/AccountManager/db/postgres/AM6_PG9_Schema.sql" -rocketSchema "{git}/AccountManager/db/postgres/Rocket_PG9_Schema.sql"
-   * call java -jar AccountManagerConsole.jar -setup -rootPassword password -schema "{git}/AccountManager/db/postgres/AM6_PG9_Schema.sql" -rocketSchema "{git}/AccountManager/db/postgres/Rocket_PG9_Schema.sql" -confirm
+   * `java -jar AccountManagerConsole.jar -setup -rootPassword password -schema "{git}/AccountManager/db/postgres/AM6_PG9_Schema.sql" -rocketSchema "{git}/AccountManager/db/postgres/Rocket_PG9_Schema.sql"`
+   * `java -jar AccountManagerConsole.jar -setup -rootPassword password -schema "{git}/AccountManager/db/postgres/AM6_PG9_Schema.sql" -rocketSchema "{git}/AccountManager/db/postgres/Rocket_PG9_Schema.sql" -confirm`
+* *OPTIONAL:* Use the tearDown scripts as an example to flatten the database and populate it with some initial users and test organizations, such as /FirstContact.
+   * Change the administrative and user passwords as preferable.
+* Notes about initial setup
+   * The initial setup creates six organizations.  Each organization is logically separate, so there is a fair amount of repetitive churn in the setup log.  This is due to each organization being configured with its own set of permissions, roles, and default users.  There are about a thousand initial objects created.
+   * The somewhat slow _Warming up Factories_ step is a schema-inspection step at the factory level, used primarily to expedite object-to-query translation.
