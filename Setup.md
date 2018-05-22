@@ -40,7 +40,8 @@ Update the database connection settings in the following properties for use with
 * _AccountManagerDataAccess/src/test/resources/resource.properties_
 
 # Build
-## AccountManager uses maven for builds.  A parent pom is provided to build and install or package everything, but for the initial build and completing preparation steps it may be helpful to build each library independently.
+
+AccountManager uses maven for builds.  A parent pom is provided to build and install or package everything, but for the initial build and completing preparation steps it may be helpful to build each library independently.
 
 ## First Time Preparation
 Schema defined by AccountManagerObjects and Propellant uses the _jaxb2-primitive-fixer-plugin_ as part of the build and it's necessary to add this dependency to the maven repository.  Use the provided example script,  AccountManagerObjects/src/lib/installToMaven.sh as a guide to add the _jaxb2-primitive-fixer-plugin-1.0.0-SNAPSHOT.jar_ dependency.
@@ -50,7 +51,7 @@ Schema defined by AccountManagerObjects and Propellant uses the _jaxb2-primitive
 Run `mvn clean install` for the following, in the following order:
 
 * AccountManagerObjects
-** Contains the core AccountManager object model
+     * Contains the core AccountManager object model
 * AccountManagerUtil
 ** Contains common utility, cryptographic, and non-persistent factories.  **Note:** Cryptography is largely handled by bouncycastle and openssl.  No custom cryptography implementations are provided.
 * AccountManagerDataAccess
