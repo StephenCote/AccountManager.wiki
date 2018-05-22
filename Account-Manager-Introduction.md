@@ -48,13 +48,16 @@ There is a fair amount of repetition to the schema fields, stemming from the com
 ### Base Schema
 
 * Organizations are top level descriptors in which everything is created.
-* Groups define hierarchical collections for use with various entity types.  For example, directory groups are used to create a data hierarchy similar to a filesystem.  Most Account Manager entities are being migrated to use the group hierarchy for lineage.  Some entities support both groups and parents, while a few of the original entities such as Roles continue to use just the parent.
-* Accounts are aggregates of users and contact information.  Accounts are unique by name and group.
-* Persons are aggregates of accounts, users, and contact information.  Persons are unique by name and group.
-* Users are discreet system actors. Users are unique by name and organization.  Only users may be entity owners, and authenticate to and be authorized by Account Manager.
+* Groups define hierarchical collections for use with most entity types.  For example, directory groups are used to create a hierarchies similar to a filesystem.  Most Account Manager entities use the group hierarchy for lineage.  Some entities support both groups and parents, while a few of the original entities such as Roles and Permissions continue to use only a parent.
+* Asymmetric/SymmetricKeys are binary stores of cryptographic keys.
+* Accounts are aggregates of users and contact information.  Accounts are unique by name and group.  Accounts may be authorized to other entities with permissions, roles, and groups, but not system capabilities.
+* Credentials are binary entities used to store different types of credential values by entity type.
+* Persons are aggregates of accounts, users, and contact information.  Persons are unique by name and group. Persons may be authorized to other entities with permissions, roles, and groups, but not system capabilities.  Persons may also inherit entitlement from linked accounts.
+* Users are discreet system actors. Users are unique by name and organization.  Only users may be entity owners, authenticate to Account Manager, and be authorized to perform an underlying system activity.
 * Data is a generic schema describing binary data by name and group, with deterministic compression, and optional multi-layered encryption.  Data is unique by name and group.
 * Roles define hierarchical collections for use with Accounts, Users, and Groups, and may be affected with permissions applied towards Groups and Data
 * Permissions define entities for use with Accounts, Data, Groups, and Roles. Permission relationships are created as Effects between two or more entities.
+* Spools define entities for queuing information such as messages and tokens.
 * Tags define collections for use with Accounts, Users, and Data.
 
 ### Attribute Schema
@@ -70,6 +73,32 @@ There is a fair amount of repetition to the schema fields, stemming from the com
 * Facts define or describe discovery of some type of data. Facts are unique by name and group.
 * Operations are predefined processes that operate on facts.  Operations are unique by name and group.  Operations may require custom development.
 * _Functions_ and _FunctionFacts_ are predefined procedures and service requests.  Functions are unique by name and group.  Function Facts describe a logical order of facts to function arguments.  *This feature is still in progress.*
+
+### Rocket Community Schema
+* Artifacts represent discrete process assets.
+* Budgets represent a statement of time and cost.
+* Cases represent use cases.
+* Cost represents a value by currency type.
+* Estimates are an alternate representation of a budget, also representing time and cost.
+* Events describe the orchestration of traits, actors, objects, and locations over a specified time frame.
+* Expenses describe budgets relative to actual time and cost.
+* Forms describe compositions of fields, values, and validation patterns.
+* Goals describe desired outcomes within a specified schedule and budget, relative to requirements, dependencies, and cases.
+* Lifecycles describe the schedules, budgets, projects, and goals of an arbitrary program.
+* Methodologies describe processes and subsequent process steps relative to budgets.
+* Models describe artifacts with respect to cases, requirements, and dependencies.
+* Modules describe work with respect to artifacts, time, and cost.
+* Notes are lightweight data elements with both group and parental lineage.
+* Processes are specific methodologies composed of budgets and steps.
+* Projects describe scheduled stages of modules with respect to blueprints (modules), requirements, dependencies, and artifacts.
+* Requirements describe semi-structured work inputs, inclusive of forms and notes.
+* Resources describe a specific resources (such as a person or an object) with respect to a schedule and an estimate, and its utilization.
+* Schedules describe goals and budgets with respect to a given time frame.
+* Stages describe work with respect to a methodology, budget, and schedule.
+* Tasks describe work activity with respect to requirements, artifacts, work, notes, estimates, time, cost, resources, and dependencies.
+* Tickets describe work requests with respect to resource assignment, estimates, time, cost, dependencies, artifacts, notes, forms, and audit activity.
+* Time represents a value by time basis.
+* Work describes tasks with respect to resources, artifacts, and dependencies.
 
 ### Views
 * A number of views are defined to return data, group, role, and user information augmented or filtered for effective authorization data.
