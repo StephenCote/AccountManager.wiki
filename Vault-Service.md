@@ -35,9 +35,9 @@ The result is: `triage (am:data:firstcontact:data:home.testfoo.bar..vault:dhjpyw
 
 From the example UI, the same information can be discovered by finding the group, and then listing the data in the group.
 
-/// Find the vault group
-var oVaultGroup = AM6Client.find("GROUP","DATA","/Home/test@foo.bar/.vault");
+> /// Find the vault group
+> var oVaultGroup = AM6Client.find("GROUP","DATA","/Home/test@foo.bar/.vault");
 
-/// Fetch the first 10 results
-var aVaultList = AM6Client.list("DATA",oVaultGroup.objectId,0,10);
+> /// Fetch the first 10 results
+> var aVaultList = AM6Client.list("DATA",oVaultGroup.objectId,0,10);
 
