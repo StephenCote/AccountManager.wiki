@@ -5,7 +5,7 @@
 * Tomcat 8 or later
 * Note: JBoss/WildFly, Liberty, and other JEE container support is not presently maintained.  Account Manager will run on these containers, but special consideration is required for the database and bouncycastle libraries, connection pool configuration, and login configuration
 
-# Configuration
+# Service Configuration
 ## Database
 Configure the database as desired for your environment and anticipated use.
 ### Required capabilities
@@ -15,4 +15,9 @@ Configure the database as desired for your environment and anticipated use.
 ### Default Configuration
 * Database name: devdb
 * Service account: devuser
-
+## Container
+### JAAS Configuration
+Add a jaas.conf configuration file to the CATALINA_HOME/conf with the following contents:
+`AccountManagerService {
+    org.cote.jaas.AM5LoginModule required debug=true;
+};`
