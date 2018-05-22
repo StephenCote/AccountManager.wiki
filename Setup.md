@@ -24,3 +24,17 @@ Add a jaas.conf configuration file to the CATALINA_HOME/conf with the following 
 `    org.cote.jaas.AM5LoginModule required debug=true;`
 
 `};`
+
+_AccountManagerService_ is defined in _AccountManagerService/src/main/webapp/META-INF/context.xml_
+
+## Service Application Configuration
+
+Update _AccountManagerService/src/main/webapp/META-INF/context.xml_ and adjust the database connection pool settings, database name, and service account name as needed.
+
+## Console and Test Properties
+
+Update the database connection settings in the following properties for use with the console application (required for initial setup) and integration tests.
+
+* Accelerant/src/test/resources/resource.properties
+* AccountManagerConsole/src/main/resources/resource.properties
+* AccountManagerDataAccess/src/test/resources/resource.properties
