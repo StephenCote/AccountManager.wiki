@@ -1,8 +1,8 @@
 ## Overview
 
-[Account Manager Setup](https://github.com/StephenCote/AccountManager/wiki/Setup) - Instructions to build and setup the Account Manager Service and dependent libraries.
-
 [Account Manager Introduction](https://github.com/StephenCote/AccountManager/wiki/Account-Manager-Introduction) - High Level Introduction
+
+[Account Manager Setup](https://github.com/StephenCote/AccountManager/wiki/Setup) - Instructions to build and setup the Account Manager Service and dependent libraries.
 
 [Account Manager Console](https://github.com/StephenCote/AccountManager/wiki/Account-Manager-Console) - Description of how to use the console tool to configure the Account Manager database.
 
