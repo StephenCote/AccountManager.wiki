@@ -100,6 +100,14 @@ To continue evolving the community, such as for another 99 years, increase the e
 
 The results will vary.  For example, one test run saw a population size evolve to over sixty nine thousand people.
 
+## Generating Identity and Access Management Data
+
+Identity and access management data may be generated against the initial or evolved populations. Applications may be created with accounts linked to the person object, and affected by entitlements in the form of permissions, groups, or both.   Database views provide easy access to the identity and account information for ingestion into identity management tools.  This provides a convenient way to test large volumes of sanitary operational data, including access modeling and HR events (via the evolution).
+
+The following example shows how to create an application for _Dataset 1_, which includes one hundred groups, but no permissions, distributed across every person (in the example evolution: nearly seventy thousand people).
+
+      ./configureCommunityProjectApplication.sh "/Development/Test Community 1" Admin "Data Generator" "Dataset 1" "System of Record" false true 0 100 1.0
+
 ## Troubleshooting
 
 If an error is received while invoking the shell scripts, try clearing the local cache to flush out any locally persisted objects.
