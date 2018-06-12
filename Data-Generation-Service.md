@@ -64,3 +64,38 @@ Following the setup process, an organization (/Development/Test Community 1) sho
 
 ## Create a Project
 
+Create a new community project in the _Data Generator_ community.
+
+     ./addCommunityProject.sh "/Development/Test Community 1" Admin "Data Generator" "Dataset 1"
+
+This can also be done in the example UI by changing to community mode, selecting Data Generator, and then creating a new Project.  Note that if the path is "~/Projects" and the community selector is not visible in the title bar then the view is not in community mode.
+
+## Configure Project Regions and Initial Population
+
+Create an initial population of locations and a group of people for each location.  Note the fifth parameter is the number of locations, and the sixth parameter is the initial population.
+
+     ./configureCommunityProjectRegion.sh "/Development/Test Community 1" Admin "Data Generator" "Dataset 1" 3 250
+
+In the example UI, change to community mode, select the Data Generator community and the Dataset 1 project, then navigate to the Events menu.  One event with six child events (3 x 2) should be present, and one location with three child locations should be present.  In the Identity menu, there should be 750 Persons constructed (3 x 250).  In the Assets menu, under groups, a new group named Populations should be created, and navigating into that group will show a population group for each location.
+
+Each new person includes home and work contacts, and an email contact, plus a number of attributes, including alignment, manager, trade, email (copied from but not kept in sync with the contact value), and a short uid.
+
+## Evolve the Population
+
+The population can be evolved by specifying a number of epochs and evolutions per epoch.  Each epoch and evolution generate events, in which each person is evaluated for person lifecycle events: birth, death, marriage, divorce, and migration.  Subsequent evolutions are based on the total epoch count, so the epoch size must increase with each subsequent invocation.  The timing of each evolution is tentatively framed as a month, so for the dates to remain in sync it's suggested to keep the evolution count as 12.
+
+For example, to evolve the population one year:
+
+     ./evolveCommunityProjectRegion.sh "/Development/Test Community 1" Admin "Data Generator" "Dataset 1" 20 12
+
+To view a text report of the population:
+
+     ./reportCommunityProjectRegion.sh "/Development/Test Community 1" Admin "Data Generator" "Dataset 1"
+
+The report shows the initiation construction event, a summary of subsequent event, and population details and demographics of the most recent event.
+
+## Troubleshooting
+
+If an error is received while invoking the shell scripts, try clearing the local cache to flush out any locally persisted objects.
+
+     ./clearLocalCache.sh
