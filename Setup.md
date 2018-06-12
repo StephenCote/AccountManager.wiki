@@ -8,7 +8,8 @@
 
 # Service Configuration
 ## Database
-Configure the database as desired for your environment and anticipated use.
+Configure the database as desired for your environment and anticipated use.  Depending on expected use, it is very important to make sure the memory and CPU settings are tuned to accommodate multiple joined queries across large data sets.  Otherwise, the performance will suffer.
+
 ### Required capabilities
 * Service account must be able to authenticate to the database
 * Service account must be able to create tables, views, extensions and access relations
