@@ -44,6 +44,19 @@ Use the configureCommunityLocations.sh script to direct AccountManagerService to
      ./configureCommunityLocations.sh "/Development/Test Community 1" Admin "Data Generator" "US,CA,M
 X" true
 
+## Validate
+
+Authenticate to the AccountManagerService Web application.
+    /Development/Test Community 1/Admin
+    password
+
+Click the person icon in the top toolbar to switch to community mode, and select "Data Generator". (Bug note: It may be necessary to reselect this item)
+
+Open the fly-out menu and select Events.  Select the Locations tab and verify that some locations were loaded.  Select the traits tab and verify the traits were loaded.
+
 # Generating Data
 
-Following the setup process, an organization (/Development/Test Community 1) should be configured for communities, a new community (Data Generator) was created, and GeoNames location and trait data loaded into that community.  
+Following the setup process, an organization (/Development/Test Community 1) should be configured for communities, a new community (Data Generator) was created, and GeoNames location and trait data loaded into that community.
+
+## Create a Project
+
