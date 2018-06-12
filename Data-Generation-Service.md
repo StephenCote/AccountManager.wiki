@@ -6,6 +6,10 @@ The data generation service is used to create and evolve populations of people d
 
 In order to use the data generation service, the data files must first be obtained, and then made accessible to the Web application.  Refer to `AccountManager/data/readme.txt` for instructions to obtain the location and dictionary files.
 
+## Note about Database Tuning
+
+If you haven't tuned your database before attempting any of the following, do so now.  There are a number of functions and views that will wind up needing to process fairly large queries.  Failure to tune appropriately will result in **massive** query times.
+
 ## Staging
 
 Stage the data directory in a location that is read-only accessible from the filesystem by the account running the AccountManagerService application.
