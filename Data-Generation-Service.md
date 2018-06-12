@@ -4,4 +4,35 @@ The data generation service is used to create and evolve populations of people d
 
 # Setup
 
-In order to use the data generation service, the data files must first be obtained, and then made accessible to the Web application.  Refer to `AccountManager/data' for instructions to obtain the location and dictionary files.
+In order to use the data generation service, the data files must first be obtained, and then made accessible to the Web application.  Refer to `AccountManager/data/readme.txt` for instructions to obtain the location and dictionary files.
+
+## Staging
+
+Stage the data directory in a location that is read-only accessible from the filesystem by the account running the AccountManagerService application.
+
+## Configuration
+
+Configure the following parameters in AccountManagerService/WEB-INF/web.xml:
+
+* data.generator.names: The path to the directory containing the names.json file.
+* data.generator.dictionary: The path to the Princeton WordNet dictionary files
+* data.generator.location: The path to the GeoNames location exports.  Obtain all of the code and info files listed in `data/location/readme.txt`, plus one or more countries of your choice.
+
+## Configure Organization for Communities
+
+Due to the size of the data import, the DataGenerator is coded to work within a community versus the scope of a single user.  Therefore, it is necessary to configure an organization to use communities, and add a new community lifecycle and project.  The following example shows how to create a new organization and configure that organization to use communities with the shell scripts.
+
+Add a new organization under Development.
+
+     ./auth.sh /Development Admin password
+     ./addOrganization.sh /Development Admin "Test Community 1" password
+
+Configure the new organization to use communities.  This process adds a group and role structure appropriate for creating and sharing data within Lifecycle and Project structures.
+
+     ./configureCommunity.sh "/Development/Test Community 1" Admin
+
+# Importing Location Data
+
+Use the configureCommunityLocations.sh script to direct AccountManagerService to import the GeoNames location and trait data into the specified community.  These values are stored at the community lifecycle level, so when attempting to view with any user other than the Admin user, that user will need read access to the lifecycle in addition to any subordinate project.
+
+**WARNING**: The following process is somewhat resource intensive depending on the number and size of country data being imported.  Additional time is spent to normalize the location relationships and hierarchies, so this is not purely a straightforward bulk import.
