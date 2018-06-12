@@ -10,6 +10,7 @@
 
 [Vault Service](https://github.com/StephenCote/AccountManager/wiki/Vault-Service) - Description of the Vault Service capabilities.
 
+[Data Generator Service](https://github.com/StephenCote/AccountManager/wiki/Data-Generation-Service) - Description of the Data Generator service.
 ## Authorization
 [Authorization Overview](https://github.com/StephenCote/AccountManager/wiki/Authorization-Overview) - Description of the internal Effective Authorization and external Authorization as a Service (Azaas) capabilities.
 
