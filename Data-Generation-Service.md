@@ -31,8 +31,19 @@ Configure the new organization to use communities.  This process adds a group an
 
      ./configureCommunity.sh "/Development/Test Community 1" Admin
 
-# Importing Location Data
+Next, add a new community.
+     ./auth.sh "/Development/Test Community 1" Admin password
+     ./addCommunity.sh "/Development/Test Community 1" Admin "Data Generator"
+
+## Importing Location Data
 
 Use the configureCommunityLocations.sh script to direct AccountManagerService to import the GeoNames location and trait data into the specified community.  These values are stored at the community lifecycle level, so when attempting to view with any user other than the Admin user, that user will need read access to the lifecycle in addition to any subordinate project.
 
-**WARNING**: The following process is somewhat resource intensive depending on the number and size of country data being imported.  Additional time is spent to normalize the location relationships and hierarchies, so this is not purely a straightforward bulk import.
+**WARNING**: The following process is somewhat resource intensive depending on the number and size of country data being imported.  Additional time is spent normalizing the location relationships and hierarchies, so this is not a raw bulk import.
+
+     ./configureCommunityLocations.sh "/Development/Test Community 1" Admin "Data Generator" "US,CA,M
+X" true
+
+# Generating Data
+
+Following the setup process, an organization (/Development/Test Community 1) should be configured for communities, a new community (Data Generator) was created, and GeoNames location and trait data loaded into that community.  
