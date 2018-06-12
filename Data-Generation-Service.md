@@ -86,13 +86,19 @@ The population can be evolved by specifying a number of epochs and evolutions pe
 
 For example, to evolve the population one year:
 
-     ./evolveCommunityProjectRegion.sh "/Development/Test Community 1" Admin "Data Generator" "Dataset 1" 20 12
+     ./evolveCommunityProjectRegion.sh "/Development/Test Community 1" Admin "Data Generator" "Dataset 1" 1 12
 
 To view a text report of the population:
 
      ./reportCommunityProjectRegion.sh "/Development/Test Community 1" Admin "Data Generator" "Dataset 1"
 
 The report shows the initiation construction event, a summary of subsequent event, and population details and demographics of the most recent event.
+
+To continue evolving the community, such as for another 99 years, increase the epoch size to 100 (epoch 1 plus another 99).
+
+     ./evolveCommunityProjectRegion.sh "/Development/Test Community 1" Admin "Data Generator" "Dataset 1" 100 12
+
+The results will vary.  For example, one test run saw a population size evolve to over sixty nine thousand people.
 
 ## Troubleshooting
 
