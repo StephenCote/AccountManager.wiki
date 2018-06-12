@@ -41,6 +41,20 @@ From the example UI, the same information can be discovered by finding the group
     /// Fetch the first 10 results
     var aVaultList = AM6Client.list("DATA",oVaultGroup.objectId,0,10);
 
+# Obtaining a Vault Urn From the Command Line
+
+A vault urn value can be obtained from the command line using the following shell scripts.
+
+First, authenticate to obtain an access token:
+
+     ./auth.sh /Organization username password
+
+Second, get a specific vault urn by name:
+
+     ./getVaultUrn.sh /Organization username vaultName
+
+Note: getVaultUrn.sh will retrieve the entire vault data object and then extract the urn value from that object.  The cached object will include the public key in the dataBytesStore value.
+
 # Vaulting Data
 
 Data may be protected with the vault several ways.  The easiest way is to the console to import data and designate it to be vaulted, or set the _urn_ of a vault on a DataType object prior to adding or updating it through the REST service.
