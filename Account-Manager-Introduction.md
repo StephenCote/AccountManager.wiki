@@ -30,7 +30,7 @@ The example UI is just that - an example.  I used my own framework for the examp
 
 ### Versions
 #### Current Version
-The current version is Account Manager 5.2, and is written in Java.  Key project dependencies include Bouncy Castle crypto libraries, JBoss 7.x application server, and PostgreSQL 9.x database.
+The current version is Account Manager 5.2, and is written in Java.  Key project dependencies include Bouncy Castle crypto libraries, Tomcat 8.x application server, and PostgreSQL 9.x database server.
 
 #### Previous Version
 The previous version, Account Manager 4, is written in C# for both ASP.NET and Mono and SQL Server 2005 and later.  
