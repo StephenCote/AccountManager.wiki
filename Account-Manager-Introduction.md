@@ -32,6 +32,8 @@ The example UI is just that - an example.  I used my own framework for the examp
 #### Current Version
 The current version is Account Manager 5.2, and is written in Java.  Key project dependencies include Bouncy Castle crypto libraries, Tomcat 8.x application server, and PostgreSQL 9.x database server.
 
+Alternate Java application containers may be used, such as IBM Liberty or RedHat JBoss, however the corresponding server configurations, libraries, and authentication integration must be specified and are not included here.
+
 #### Previous Version
 The previous version, Account Manager 4, is written in C# for both ASP.NET and Mono and SQL Server 2005 and later.  
 
