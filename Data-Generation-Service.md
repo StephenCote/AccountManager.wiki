@@ -39,6 +39,10 @@ Next, add a new community.
      ./auth.sh "/Development/Test Community 1" Admin password
      ./addCommunity.sh "/Development/Test Community 1" Admin "Data Generator"
 
+It may be necessary to clear the local script cache to flush the temporary community object prior to running the import command.
+
+     ./clearLocalCache.sh
+
 ## Importing Location Data
 
 Use the configureCommunityLocations.sh script to direct AccountManagerService to import the GeoNames location and trait data into the specified community.  These values are stored at the community lifecycle level, so when attempting to view with any user other than the Admin user, that user will need read access to the lifecycle in addition to any subordinate project.
