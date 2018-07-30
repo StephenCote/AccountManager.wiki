@@ -73,6 +73,20 @@ Create a new community project in the _Data Generator_ community.
 
 This can also be done in the example UI by changing to community mode, selecting Data Generator, and then creating a new Project.  Note that if the path is "~/Projects" and the community selector is not visible in the title bar then the view is not in community mode.
 
+### Troubleshooting
+
+Creating communities and projects should be relatively quick.  However, there are still some outstanding issues and nuances that may arise.  When this happens, it may seem difficult to continue without seeing a bevy of errors.  Issues include:
+
+   * An error occurs on the server when populating the shared default methodology artifacts.
+   * The request is interrupted, or otherwise blocked due to database tuning, creating an incomplete project model
+
+To recover and continue, clear the local cache, delete the community project either using the shell scripts or the UI, and then cleanup any orphaned objects by running the following SQL commands (maintenance workers are provided to do this periodically, although a service is not yet provided to specifically invoke this action).  If deleting the community project failed due to a group or urn constraint, verify that the underlying group for the community wasn't created.  Delete this group if it exists.  Then, cleanup any orphans with the following:
+
+     select * from cleanup_orphans();
+     select * from cleanup_rocket_orphans();
+
+Try to create the community project again and it should succeed.  The issue likely stems from a bug in the community project artifacts code on the initial create.
+
 ## Configure Project Regions and Initial Population
 
 Create an initial population of locations and a group of people for each location.  Note the fifth parameter is the number of locations, and the sixth parameter is the initial population.
