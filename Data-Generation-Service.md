@@ -45,8 +45,7 @@ Use the configureCommunityLocations.sh script to direct AccountManagerService to
 
 **WARNING**: The following process is somewhat resource intensive depending on the number and size of country data being imported.  Additional time is spent normalizing the location relationships and hierarchies, so this is not a raw bulk import.
 
-     ./configureCommunityLocations.sh "/Development/Test Community 1" Admin "Data Generator" "US,CA,M
-X" true
+     ./configureCommunityLocations.sh "/Development/Test Community 1" Admin "Data Generator" "US,CA,MX" true
 
 ## Validate
 
