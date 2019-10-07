@@ -192,6 +192,8 @@ If an error is received while invoking the shell scripts, try clearing the local
 
 The following queries are provided as examples for retrieving generated identity information directly from the database for use as test data with other identity management systems.  While some views are provided that aggregate the data together, the queries are otherwise presented in long-form as certain attributes and relationships, such as _manager_, are not first-class properties within _Account Manager_, and are therefore related via foreign keyed attribute value.
 
+In order to obtain results for the account queries, at least one application must be generated.
+
 ### Persons
 
      SELECT P.id, P.name, P.firstname,P.middlename,P.lastname,P.gender,ATM.value as manager,ATM2.value as email from identityservicepersons ISP
@@ -216,3 +218,44 @@ The following queries are provided as examples for retrieving generated identity
      left join Attribute ATM2 on ATM2.referencetype = 'PERSON' AND ATM2.referenceid = P.id AND ATM2.name = 'email'
      where projectname = 'Dataset 1'
 
+### Accounts
+
+     SELECT A.id, A.name, AT.value as owner FROM identityserviceapplicationaccounts ISA
+     INNER JOIN Accounts A on A.id = ISA.accountid
+     INNER JOIN Attribute AT on AT.referenceid = A.id AND AT.referencetype = 'ACCOUNT' AND AT.name = 'owner'
+     WHERE projectname = 'Dataset 1' AND applicationname = 'System of Record'
+
+### Accounts with Groups
+
+     SELECT A.id, A.name, AT.value as owner,string_agg(G.name,',') as groups FROM identityserviceapplicationaccounts ISA
+     INNER JOIN Accounts A on A.id = ISA.accountid
+     LEFT JOIN Attribute AT on AT.referenceid = A.id AND AT.referencetype = 'ACCOUNT' AND AT.name = 'owner'
+     LEFT JOIN groupparticipation GP on GP.participantid = A.id AND gp.participanttype = 'ACCOUNT'
+     LEFT JOIN groups G on G.id=GP.participationid
+     WHERE projectname = 'Dataset 1' AND applicationname = 'System of Record'
+     GROUP BY A.id,A.name,AT.value
+
+### Accounts with Permissions
+
+     SELECT A.id, A.name, AT.value as owner,string_agg(GAR.permissionname,',') as permission FROM identityserviceapplicationaccounts ISA
+     INNER JOIN Accounts A on A.id = ISA.accountid
+     LEFT JOIN Attribute AT on AT.referenceid = A.id AND AT.referencetype = 'ACCOUNT' AND AT.name = 'owner'
+     LEFT JOIN groupAccountRights GAR on GAR.accountId = A.id AND GAR.groupid = ISA.applicationid
+     WHERE projectname = 'Dataset 1' AND applicationname = 'System of Record'
+     GROUP BY A.id,A.name,AT.value
+
+### Groups with Permissions
+
+     SELECT G.id, G.name, AT.value as owner,string_agg(P.name,',') as permission FROM identityserviceapplicationgroups
+     INNER JOIN groups G on G.id=applicationgroupid
+     LEFT JOIN Attribute AT on AT.referenceid = applicationgroupid AND AT.referencetype = 'GROUP' AND AT.name = 'owner'
+     LEFT JOIN groupRights GAR on GAR.referenceid = applicationgroupid AND GAR.referencetype = 'GROUP'
+     LEFT JOIN permissions P on P.id=GAR.affectid
+     WHERE projectname = 'Dataset 1' AND applicationname = 'System of Record'
+     GROUP BY G.id,G.name,AT.value
+
+### Permissions
+
+     SELECT permissionname, ATT.value as businessdescription from identityServiceApplicationPermissions ISAP
+     left join Attribute ATT on ATT.referencetype = 'PERMISSION' AND ATT.referenceid = ISAP.permissionid AND ATT.name = 'businessDescription'
+     WHERE ISAP.applicationName = 'System of Record'
