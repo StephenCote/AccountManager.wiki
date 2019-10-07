@@ -190,10 +190,29 @@ If an error is received while invoking the shell scripts, try clearing the local
 
 ## Identity Data Queries
 
+The following queries are provided as examples for retrieving generated identity information directly from the database for use as test data with other identity management systems.  While some views are provided that aggregate the data together, the queries are otherwise presented in long-form as certain attributes and relationships, such as _manager_, are not first-class properties within _Account Manager_, and are therefore related via foreign keyed attribute value.
+
 ### Persons
 
      SELECT P.id, P.name, P.firstname,P.middlename,P.lastname,P.gender,ATM.value as manager,ATM2.value as email from identityservicepersons ISP
      inner join Persons P on P.id = ISP.personid
      left join Attribute ATM on ATM.referencetype = 'PERSON' AND ATM.referenceid = P.id AND ATM.name = 'manager'
      left join Attribute ATM2 on ATM2.referencetype = 'PERSON' AND ATM2.referenceid = P.id AND ATM2.name = 'email'
-     where projectname = '_Dataset 1_'
+     where projectname = 'Dataset 1'
+
+### Persons with Addresses
+
+     SELECT P.id, P.name, P.firstname,P.middlename,P.lastname,P.gender,ATM.value as manager,ATM2.value as email,
+     A1.addressLine1 as workAddress,A1.city as workCity,A1.state as workState,A1.region as workRegion,A1.postalCode as workPostalCode,A1.country as workCountry,
+     A2.addressLine1 as homeAddress,A2.city as homeCity,A2.state as homeState,A2.region as homeRegion,A2.postalCode as homePostalCode,A2.country as homeCountry
+     FROM identityservicepersons ISP
+     inner join Persons P on P.id = ISP.personid
+     inner JOIN contactinformation c ON c.referenceid = p.id AND c.contactinformationtype = 'PERSON'
+     inner JOIN contactinformationparticipation cp ON cp.participationid = c.id
+     inner JOIN addresses A1 ON A1.id = cp.participantid AND cp.participanttype = 'ADDRESS' AND A1.locationtype = 'WORK'
+     inner JOIN contactinformationparticipation cp2 ON cp2.participationid = c.id
+     inner JOIN addresses A2 ON A2.id = cp2.participantid AND cp2.participanttype = 'ADDRESS' AND A2.locationtype = 'HOME'
+     left join Attribute ATM on ATM.referencetype = 'PERSON' AND ATM.referenceid = P.id AND ATM.name = 'manager'
+     left join Attribute ATM2 on ATM2.referencetype = 'PERSON' AND ATM2.referenceid = P.id AND ATM2.name = 'email'
+     where projectname = 'Dataset 1'
+
