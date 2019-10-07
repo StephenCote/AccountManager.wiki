@@ -35,7 +35,30 @@ Configure the new organization to use communities.  This process adds a group an
 
      ./configureCommunity.sh "/Development/Test Community 1" Admin
 
-Next, add a new community.
+### Web Configuration
+The following instructions apply to completing the configuration and data generation from the Web console.
+
+Authenticate to the Web interface (default settings would be: http://localhost:8080/AccountManagerService), and authenticate to the new organization by selecting _Specify ..._ and entering the new organization path, _/Development/Test Community 1_, _Admin_, and the _password_.  
+
+After authenticating, enter community mode by clicking the community mode icon (black silhouette).
+
+#### Add a new community.
+
+From the menu, select Project.  The default tab is _Lifecycle_.
+
+Create a new lifecycle named _Data Generator_.
+
+The new lifecycle will appear in the list, and will also appear in the community drop down menu.  Select _Data Generator_ from the community drop down menu.  This will shift the UI focus to the selected lifecycle for related operations.
+
+#### Importing Location Data
+
+Open the newly created _Data Generator_ lifecycle object by selecting the list item and clicking the open button. A section titled Configure Regions should be visible, with two country codes populated for the United States and Canada.  Any country codes may be entered here, keeping in mind that the entirety of location data for those countries will be imported.  For example, to load country data for Mexico and France, MX and FR may be used, separated by a comma.  Click the _Configure_ button to load the specified datasets.  *Note* country data may only be loaded once per lifecycle, so if an alternate combination or refreshed dataset is required it will be necessary to do so in a separate lifecycle.
+
+### Console Configuration
+The following instructions apply to completing the configuration and data generation from the console.
+
+#### Add a new community.
+
      ./auth.sh "/Development/Test Community 1" Admin password
      ./addCommunity.sh "/Development/Test Community 1" Admin "Data Generator"
 
@@ -43,7 +66,7 @@ It may be necessary to clear the local script cache to flush the temporary commu
 
      ./clearLocalCache.sh
 
-## Importing Location Data
+#### Importing Location Data
 
 Use the configureCommunityLocations.sh script to direct AccountManagerService to import the GeoNames location and trait data into the specified community.  These values are stored at the community lifecycle level, so when attempting to view with any user other than the Admin user, that user will need read access to the lifecycle in addition to any subordinate project.
 
@@ -73,11 +96,11 @@ Create a new community project in the _Data Generator_ community.
 
 This can also be done in the example UI by changing to community mode, selecting Data Generator, and then creating a new Project.  Note that if the path is "~/Projects" and the community selector is not visible in the title bar then the view is not in community mode.
 
-### Troubleshooting
+## Troubleshooting Tips
 
 Creating communities and projects should be relatively quick.  However, there are still some outstanding issues and nuances that may arise.  When this happens, it may seem difficult to continue without seeing a bevy of errors.  Issues include:
 
-   * An error occurs on the server when populating the shared default methodology artifacts.
+   * An error occurs on the server when populating default community project methodology artifacts.
    * The request is interrupted, or otherwise blocked due to database tuning, creating an incomplete project model
 
 To recover and continue, clear the local cache, delete the community project either using the shell scripts or the UI, and then cleanup any orphaned objects by running the following SQL commands (maintenance workers are provided to do this periodically, although a service is not yet provided to specifically invoke this action).  If deleting the community project failed due to a group or urn constraint, verify that the underlying group for the community wasn't created.  Delete this group if it exists.  Then, cleanup any orphans with the following:
