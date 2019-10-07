@@ -54,6 +54,42 @@ The new lifecycle will appear in the list, and will also appear in the community
 
 Open the newly created _Data Generator_ lifecycle object by selecting the list item and clicking the open button. A section titled Configure Regions should be visible, with two country codes populated for the United States and Canada.  Any country codes may be entered here, keeping in mind that the entirety of location data for those countries will be imported.  For example, to load country data for Mexico and France, MX and FR may be used, separated by a comma.  Click the _Configure_ button to load the specified datasets.  *Note* country data may only be loaded once per lifecycle, so if an alternate combination or refreshed dataset is required it will be necessary to do so in a separate lifecycle.
 
+Once the data is imported, the _Configure_ button will no longer be visible.
+
+Because the location data exists at the lifecycle level, it is not immediately visible from the UI as that is primarily organized around selecting and viewing shared community projects. It can be found by unsetting the community project and then navigating to the specific community group versus the project group.  Also, due to the authorization rules, it is likely any user other than the organization administrator would have access to that path unless specifically granted authorization to a community level role.
+
+#### Create a Project
+
+From the _Project_ menu item, and with _Data Generator_ selected from the Community list at the top of the screen, click the _Projects_ tab, and click the _New_ icon.  Create a new project named _Dataset 1_.
+
+##### Troubleshooting
+
+If the status indicates the project failed to be created, it may be due to an existing issue in importing shared community methodology assets.  Refresh the project list, delete the new project if it appears, and try creating the project again.  This error only seems to happen sporadically when adding the first project to a newly created lifecycle.
+
+#### Configure Project Regions and Initial Population
+
+With the community and newly created project selected in the community selector menus, open the newly created project from within the _Projects_ tab.  Expand the _Configure Region_ section to see the region count and initial population settings.  Specify the number of regions (default: 3), which will be randomly selected locations from those loaded in the previous operation, and the initial population (default: 250) for each region.  If the defaults are selected, the total initial population would be 750 people.
+
+#### Evolve the Population
+
+After configuring the project regions, that configuration section is replaced with an _Evolve Region_ section.  The two fields specify the epoch iteration (current iteration plus 1; E.G.: the first value after configuring is 2), and the number of evolutions per epoch.  Because the initial value is used for inception, it may be helpful to leave the default value (12) to simulate a standard year, which will keep progressive date evolution consistent.
+
+For example, to evolve the population by one year, click the _Evolve_ button.
+
+Navigate to the _Events_ menu item to see the project related events.  After the first evolution, there should be two events: First, an event to construct the region, and Second, an event for the Epoch.  If the project object is still open, the epoch count will automatically increment, and clicking _Evolve_ again will add another Epoch (you will need to refresh the _Events_ list to see the new entry). Each epoch event is comprised of events for each region, and each region event includes all of the individual events, such as immigrations, deaths, births, marriages, divorces, et cetera.
+
+Navigate to the _Identity_ menu item to see the generated people.  Each evolution will affect this list.  For example, after two evolutions, the total population size in one instance grew to 879.  After evolving 100 years (set the number the incrementing epoch counter to 100, no need to click the button that many times), the total population grew to over 60 thousand.
+
+#### Generating Identity and Access Management Data
+
+Identity and access management data may be generated against the initial or evolved populations. Applications may be created with accounts linked to the person object, and affected by entitlements in the form of permissions, groups, or both.   Database views provide easy access to the identity and account information for ingestion into identity management tools.  This provides a convenient way to test large volumes of sanitary operational data, including access modeling and HR events (via the evolution).
+
+To generate a new application, navigate to the _Identity_ menu item and click the _Applications_ tab.  Click new application, specify a name, and expand the _Generate Application_ section.  Specify whether the generated application should include permissions or groups, the seed amount (minimum), the maximum value, and the distribution (percentile of people to accounts; default is 1.0 or 100%).  If both permissions and groups are selected, then permissions are assigned to groups, and accounts made members of those groups.  If only permissions are selected, the accounts are granted the permission related to the application.  If only groups are selected, the accounts are made members of these groups.  *Note* that these permissions and groups grant no privilege to the system itself.
+
+Create as many applications as desired.
+
+Refer to the identity data queries for methods to access the generated identity data for integration as a test data source to identity management systems.
+
 ### Console Configuration
 The following instructions apply to completing the configuration and data generation from the console.
 
@@ -74,7 +110,7 @@ Use the configureCommunityLocations.sh script to direct AccountManagerService to
 
      ./configureCommunityLocations.sh "/Development/Test Community 1" Admin "Data Generator" "US,CA,MX" true
 
-## Validate
+#### Validate
 
 Authenticate to the AccountManagerService Web application.
     /Development/Test Community 1/Admin
@@ -84,11 +120,11 @@ Click the person icon in the top toolbar to switch to community mode, and select
 
 Open the fly-out menu and select Events.  Select the Locations tab and verify that some locations were loaded.  Select the traits tab and verify the traits were loaded.
 
-# Generating Data
+#### Generating Data
 
 Following the setup process, an organization (/Development/Test Community 1) should be configured for communities, a new community (Data Generator) was created, and GeoNames location and trait data loaded into that community.
 
-## Create a Project
+#### Create a Project
 
 Create a new community project in the _Data Generator_ community.
 
@@ -96,7 +132,7 @@ Create a new community project in the _Data Generator_ community.
 
 This can also be done in the example UI by changing to community mode, selecting Data Generator, and then creating a new Project.  Note that if the path is "~/Projects" and the community selector is not visible in the title bar then the view is not in community mode.
 
-## Troubleshooting Tips
+#### Troubleshooting Tips
 
 Creating communities and projects should be relatively quick.  However, there are still some outstanding issues and nuances that may arise.  When this happens, it may seem difficult to continue without seeing a bevy of errors.  Issues include:
 
@@ -110,7 +146,7 @@ To recover and continue, clear the local cache, delete the community project eit
 
 Try to create the community project again and it should succeed.  The issue likely stems from a bug in the community project artifacts code on the initial create.
 
-## Configure Project Regions and Initial Population
+#### Configure Project Regions and Initial Population
 
 Create an initial population of locations and a group of people for each location.  Note the fifth parameter is the number of locations, and the sixth parameter is the initial population.
 
@@ -120,7 +156,7 @@ In the example UI, change to community mode, select the Data Generator community
 
 Each new person includes home and work contacts, and an email contact, plus a number of attributes, including alignment, manager, trade, email (copied from but not kept in sync with the contact value), and a short uid.
 
-## Evolve the Population
+#### Evolve the Population
 
 The population can be evolved by specifying a number of epochs and evolutions per epoch.  Each epoch and evolution generate events, in which each person is evaluated for person lifecycle events: birth, death, marriage, divorce, and migration.  Subsequent evolutions are based on the total epoch count, so the epoch size must increase with each subsequent invocation.  The timing of each evolution is tentatively framed as a month, so for the dates to remain in sync it's suggested to keep the evolution count as 12.
 
@@ -140,16 +176,24 @@ To continue evolving the community, such as for another 99 years, increase the e
 
 The results will vary.  For example, one test run saw a population size evolve to over sixty nine thousand people.
 
-## Generating Identity and Access Management Data
-
-Identity and access management data may be generated against the initial or evolved populations. Applications may be created with accounts linked to the person object, and affected by entitlements in the form of permissions, groups, or both.   Database views provide easy access to the identity and account information for ingestion into identity management tools.  This provides a convenient way to test large volumes of sanitary operational data, including access modeling and HR events (via the evolution).
+#### Generating Identity and Access Management Data
 
 The following example shows how to create an application for _Dataset 1_, which includes one hundred groups, but no permissions, distributed across every person (in the example evolution: nearly seventy thousand people).
 
       ./configureCommunityProjectApplication.sh "/Development/Test Community 1" Admin "Data Generator" "Dataset 1" "System of Record" false true 0 100 1.0
 
-## Troubleshooting
+#### Troubleshooting
 
 If an error is received while invoking the shell scripts, try clearing the local cache to flush out any locally persisted objects.
 
      ./clearLocalCache.sh
+
+## Identity Data Queries
+
+### Persons
+
+     SELECT P.id, P.name, P.firstname,P.middlename,P.lastname,P.gender,ATM.value as manager,ATM2.value as email from identityservicepersons ISP
+     inner join Persons P on P.id = ISP.personid
+     left join Attribute ATM on ATM.referencetype = 'PERSON' AND ATM.referenceid = P.id AND ATM.name = 'manager'
+     left join Attribute ATM2 on ATM2.referencetype = 'PERSON' AND ATM2.referenceid = P.id AND ATM2.name = 'email'
+     where projectname = '_Dataset 1_'
