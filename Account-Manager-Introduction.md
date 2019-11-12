@@ -30,7 +30,7 @@ The example UI is just that - an example.  I used my own framework for the examp
 
 ### Versions
 #### Current Version
-The current version is Account Manager 5.2, and is written in Java.  Key project dependencies include Bouncy Castle crypto libraries, Tomcat 8.x application server, and PostgreSQL 9.x database server.
+The current version is Account Manager 5.2, and is written in Java.  Maven compiler settings are set to Java 13, and certain transitive dependencies have been excluded to support this. Downgrading the Java version may require these dependencies to be included. Key project dependencies include Bouncy Castle crypto libraries, Tomcat 8.x application server, and PostgreSQL 9.x database server.
 
 Alternate Java application containers may be used, such as IBM Liberty or RedHat JBoss, however the corresponding server configurations, libraries, and authentication integration must be specified and are not included here.
 
