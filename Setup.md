@@ -1,15 +1,15 @@
-# Runtime Dependencies
-## Java 14
+# Dependencies
+## Runtime Dependencies
+### Java 14
 The Account Manager maven poms are currently keyed to Java 14.
-
-# Dependent Services
 ## Database
 * PostgreSQL 9.4 or later
 * *Use a dedicated database.  Do not intermix this schema with other schemas.*
 ## Application Container
 * Tomcat 8 or later
 * Note: JBoss/WildFly, Liberty, and other JEE container support is not presently maintained.  Account Manager will run on these containers, but special consideration is required for the database and bouncycastle libraries, connection pool configuration, and login configuration
-
+## Projects
+Package and deploy [Hemi JavaScript Framework](https://github.com/StephenCote/Hemi/wiki) into the same container as Account Manager Service.
 # Service Configuration
 ## Database
 Configure the database as desired for your environment and anticipated use.  Depending on expected use, it is very important to make sure the memory and CPU settings are tuned to accommodate multiple joined queries across large data sets.  Otherwise, the performance will suffer.
