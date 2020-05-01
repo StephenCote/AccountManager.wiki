@@ -35,7 +35,7 @@ To add a new top level organization, such as NewOrg (/NewOrg), it is necessary t
 
     /// Change the following property in AccountManagerConsole/.../ConsoleMain.java and repackage the library
     ///
-    enableUnauthenticatedResets = **true**;
+    enableUnauthenticatedResets = true;
 
 This setting will bypass administrative authentication for certain actions, such as managing organizations and user credentials.   
 
@@ -43,6 +43,7 @@ Add the top level organization with the following command, and supply an invalid
 
      java -jar AccountManagerConsole.jar -addOrganization -name NewTopLevelOrg -organization / -adminPassword doesntmatter -password password
 
+Then, reset enableUnauthenticatedResets to false.
 ### Create a New User
 
 Account Manager includes three different types of entities related to users:
