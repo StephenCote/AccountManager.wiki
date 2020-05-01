@@ -32,6 +32,7 @@ To add an organization to the previously created organization, include the new o
     java -jar AccountManagerConsole.jar -addOrganization -name NewChildOrg -organization /Development/NewOrg -adminPassword newOrgPassword -password newChildOrgPassword
 
 To add a new top level organization, such as NewOrg (/NewOrg), it is necessary to enable unauthenticated operations because the root organization does not define its own user or entitlement model.
+
     /// Change the following property in AccountManagerConsole/.../ConsoleMain.java and repackage the library
     ///
     enableUnauthenticatedResets = **true**;
