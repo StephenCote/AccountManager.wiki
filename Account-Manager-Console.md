@@ -7,6 +7,7 @@ Edit ./src/main/java/resources/resource.properties to specify the database crede
 Run _mvn package_ from ./src/AccountManagerConsole to create the AccountManagerConsole.jar file and stage the dependent libraries in the target directory.  A manifest is generated for the jar so it is not necessary to manually specify everything in the class path.
 
 ### Rebuild the database schema
+* Note: The following is a syntactical example.  Refer to the setup instructions for the specific command used to rebuild the database with the core and extension schemas.
 
 Run the following command to rebuild the database schema and populate the default entities.
 
