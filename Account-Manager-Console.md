@@ -7,7 +7,7 @@ Edit ./src/main/java/resources/resource.properties to specify the database crede
 Run _mvn package_ from ./src/AccountManagerConsole to create the AccountManagerConsole.jar file and stage the dependent libraries in the target directory.  A manifest is generated for the jar so it is not necessary to manually specify everything in the class path.
 
 ### Rebuild the database schema
-* Note: The following is a syntactical example.  Refer to the setup instructions for the specific command used to rebuild the database with the core and extension schemas.
+**Note:** The following is a syntactical example.  Refer to the setup instructions for the specific command used to rebuild the database with the core and extension schemas.
 
 Run the following command to rebuild the database schema and populate the default entities.
 
@@ -23,15 +23,24 @@ A number of warnings will be issued from the EffectiveAuthorizationService becau
 
 Virtually all aspects of the Account Manager data structure are delineated by organizations.  Crossing organizational boundaries is not usually supported except for certain administration activities.
 
-Run the following command to add a new organization.  Note: It is not possible to add a new organization off of the root organization (/) using this utility because no administrative account is created in that domain.  To add a new organization off of the root, obtain a reference to the root organization object, create a new organization with the root as the parent, and then configure the organization with the administration credentials.
-
-Otherwise, to add an organization using the console utility, use either Public (/Public), Developement (/Development), or System (/System).
+To add an organization to an existing top level organization, such as Public (/Public), Development (/Development), or System (/System), use the following command:
 
     java -jar AccountManagerConsole.jar -addOrganization -name NewOrg -organization /Development -adminPassword devOrgAdminPassword -password newOrgPassword
 
 To add an organization to the previously created organization, include the new organization in the organization path, and update the passwords as needed.
 
     java -jar AccountManagerConsole.jar -addOrganization -name NewChildOrg -organization /Development/NewOrg -adminPassword newOrgPassword -password newChildOrgPassword
+
+To add a new top level organization, such as NewOrg (/NewOrg), it is necessary to enable unauthenticated operations because the root organization does not define its own user or entitlement model.
+    /// Change the following property in AccountManagerConsole/.../ConsoleMain.java and repackage the library
+    ///
+    enableUnauthenticatedResets = **true**;
+
+This setting will bypass administrative authentication for certain actions, such as managing organizations and user credentials.   
+
+Add the top level organization with the following command, and supply an invalid password for the administrative password:
+
+     java -jar AccountManagerConsole.jar -addOrganization -name NewTopLevelOrg -organization / -adminPassword doesntmatter -password password
 
 ### Create a New User
 
