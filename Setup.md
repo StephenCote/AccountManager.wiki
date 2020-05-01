@@ -1,8 +1,7 @@
 # Runtime Dependencies
-## Java 1.8
-The Account Manager maven poms are currently keyed to Java 1.8.
-## Java 10
-Account Manager will compiled and run under Java 10. However, when integrating with an IDE, the JAXB bindings must be specified.  Due to the anticipated evolution of Java and how JAXB will be handled, the configuration is being left at 1.8 until Java 11.
+## Java 14
+The Account Manager maven poms are currently keyed to Java 14.
+
 # Dependent Services
 ## Database
 * PostgreSQL 9.4 or later
