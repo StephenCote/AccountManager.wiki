@@ -1,6 +1,6 @@
 ## Overview
 
-Account Manager includes a set of factories for bulk loading entities, including entity relationships.  This capability supports large sets of new data and their dependencies to be quickly imported.  
+Account Manager includes a set of factories for bulk loading entities, including entity relationships.  This capability supports large sets of new data and their dependencies to be quickly added, deleted, and modified.  
 
 ### Limitations
 
