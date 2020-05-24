@@ -1,8 +1,10 @@
 ## Overview
 
-Authorization as a Service (Azaas) is a service able to correlate identity, context and operational facts with a rule-driven policy, and produce a decision for an authorized claimant.  The service is exposed through the _Policy Service_ as a simple API to assert authorization, and optionally export entitlement and authorization policies back to identity and enforcement systems. Authorization as a Service is comprised of a lightweight rules engine, and simplified policy discovery and evaluation.  Because the Account Manager data structure is pan-organization, the factory layers are designed to not cross organization boundaries, and the policy structure is normalized, the authorization service can cater to multiple organizations without cross-organization data contamination.
+Authorization as a Service (Azaas) is an Account Manager service able to correlate identity, access, context, and operational facts with a rule-driven policy to produce a decision for an authorized claimant.  The service is available through the _Policy Service_ as a REST API to assert authorization and export entitlement and authorization policies to identity and enforcement systems. Authorization as a Service is comprised of a lightweight rules engine and a simplified policy discovery and evaluation.  Because the Account Manager data structure is pan-organization, the factory layers are designed to not cross organization boundaries, and the policy structure is normalized, the authorization service can cater to multiple organizations without cross-organization data contamination.
 
-The ability to push authorization policies to other enterprise systems, such as XACML policies to an ESB, is supported but not implemented/exposed.
+This service adds Policy-Based and Attribute-Based Access Control (PBAC and ABAC respectively) to the existing [Participation Access Control](https://github.com/StephenCote/AccountManager/wiki/Participation-Access-Control) which includes Discretionary Access Control (DAC), Access Control List (ACL), and Role-Based Access Control (RBAC) capabilities, and exposes these as a service.
+
+**Note** The ability to push authorization policies to other enterprise systems, such as XACML policies to an ESB, is supported but not implemented/exposed.
 
 ## Using Authorization as a Service (Azaas)
 
