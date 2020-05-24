@@ -8,7 +8,7 @@ This service adds Policy-Based and Attribute-Based Access Control (PBAC and ABAC
 
 ## Using Authorization as a Service (Azaas)
 
-Authorization as a Service is relatively straightforward to configure.  And, because Account Manager includes bulk import capabilities, it is possible to push in large volumes of identity management identities, services, entitlements, and accounts for evaluation.  The capabilities included with Account Manager provide the foundation.  The _Rocket_ system is used for enhanced enterprise capabilities.
+Authorization as a Service is relatively straightforward to configure.  And, because Account Manager includes bulk import capabilities, it is possible to push in large volumes of identity management identities and access, services, entitlements, accounts for evaluation, and correlate these with a variety of supplemental data structures.  The capabilities included with Account Manager provide the foundation.  The _Rocket_ system is used for enhanced enterprise and community-oriented capabilities.
 
 ### Features
 
